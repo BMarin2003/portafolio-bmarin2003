@@ -1,14 +1,15 @@
 :root {
+  /* Contraste AA medido por tests/contraste.test.ts (también la puerta de día y de noche). */
   --bg: #11151b;
   --bg-room: #0c0f14;
   --panel: #161b23;
-  --text: #e6e3dd;
-  --text-2: #b3b9c2;
-  --muted: #8f97a3;
+  --text: #e6e3dd; /* 14,3:1 sobre --bg; 13,5:1 sobre --panel */
+  --text-2: #b3b9c2; /* 9,3:1 / 8,8:1 */
+  --muted: #8f97a3; /* 6,2:1 / 5,9:1 */
   --line: #262c36;
   --line-2: #39414e;
-  --accent: #d9a55b;
-  --accent-hover: #ebc387;
+  --accent: #d9a55b; /* 8,3:1 / 7,8:1 */
+  --accent-hover: #ebc387; /* 11,1:1 / 10,4:1 */
   --mono: 'DM Mono', monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
