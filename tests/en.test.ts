@@ -115,7 +115,8 @@ describe('/en/', () => {
     expect(es.querySelector('header a[hreflang="en"]')?.getAttribute('href')).toBe('/en/');
   });
   it('solo carga el script de la obra ni deja corchetes', () => {
-    expect((enHtml.match(/<script/gi) ?? []).length).toBeLessThanOrEqual(2);
+    expect((enHtml.match(/<script(?![^>]*ld\+json)/gi) ?? []).length).toBeLessThanOrEqual(2);
+    expect(enHtml).toContain('"jobTitle":"Junior systems engineer"');
     expect(enHtml).not.toMatch(/pixi/i);
     expect(findPlaceholders(enHtml)).toEqual([]);
   });

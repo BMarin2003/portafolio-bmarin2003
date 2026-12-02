@@ -24,6 +24,7 @@ export const t = {
     pie: ['Bryan Marin Yupanqui · Trujillo, Perú', 'Construido junto a Claude (Anthropic) · pixel art original'],
     ogLocale: 'es_PE',
     ogAlt: 'Bryan Marin y su cuadrilla pixel art trabajando en la obra',
+    puesto: 'Ingeniero de sistemas junior',
     pro: {
       title: 'Bryan Marin · ingeniero de sistemas junior, Perú',
       description: 'Ingeniero de sistemas junior en CorAll D&R (Trujillo, Perú). Sistemas web con React, Bun/Elysia y PostgreSQL: un ERP, plataformas de gestión y un portal de clientes.',
@@ -86,6 +87,7 @@ export const t = {
     pie: ['Bryan Marin Yupanqui · Trujillo, Peru', 'Built alongside Claude (Anthropic) · original pixel art'],
     ogLocale: 'en_US',
     ogAlt: 'Bryan Marin and his pixel-art crew at work on the site',
+    puesto: 'Junior systems engineer',
     pro: {
       title: 'Bryan Marin · junior systems engineer, Peru',
       description: 'Junior systems engineer at CorAll D&R (Trujillo, Peru). Web systems with React, Bun/Elysia and PostgreSQL: an ERP, management platforms and a customer portal.',

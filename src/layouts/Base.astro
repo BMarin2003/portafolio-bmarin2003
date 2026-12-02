@@ -12,6 +12,7 @@ import mono500 from '@fontsource/dm-mono/files/dm-mono-latin-500-normal.woff2?ur
 import '../styles/global.css';
 import '../styles/sprites.css';
 import { otraRuta, t, type Lang } from '../i18n';
+import { links } from '../data/site';
 
 interface Props {
   title: string;
@@ -23,8 +24,18 @@ interface Props {
 const { title, description, lang = 'es', ogImage = '/og.png', ogImageAlt = t[lang].ogAlt } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const otra = otraRuta(Astro.url.pathname);
+// Solo datos públicos: nombre, puesto, ciudad y perfiles. Sin correo ni dirección.
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Bryan Marin Yupanqui',
+  jobTitle: t[lang].puesto,
+  address: { '@type': 'PostalAddress', addressLocality: 'Trujillo', addressCountry: 'PE' },
+  url: new URL(lang === 'en' ? '/en/' : '/', Astro.site).href,
+  sameAs: [links.github, links.linkedin],
+};
 ---
-<html lang={lang}>
+<html lang={lang === 'es' ? 'es-PE' : lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -50,6 +61,7 @@ const otra = otraRuta(Astro.url.pathname);
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#11151B" />
+    <script type="application/ld+json" set:html={JSON.stringify(persona)} />
   </head>
   <body>
     <slot />

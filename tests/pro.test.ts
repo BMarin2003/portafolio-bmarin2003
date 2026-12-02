@@ -177,9 +177,22 @@ describe('/ · página', () => {
     }
   });
   it('solo carga el script de la obra', () => {
-    expect((indexHtml.match(/<script/gi) ?? []).length).toBeLessThanOrEqual(2);
+    expect((indexHtml.match(/<script(?![^>]*ld\+json)/gi) ?? []).length).toBeLessThanOrEqual(2);
     expect(indexHtml).not.toMatch(/pixi/i);
     expect(indexHtml).toContain("sessionStorage.getItem('obra-armada')");
+  });
+  it('declara es-PE y a Bryan en JSON-LD, sin datos privados', () => {
+    expect(indexHtml).toMatch(/<html lang="es-PE"/);
+    const ld = JSON.parse(indexHtml.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
+    expect(ld).toMatchObject({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Bryan Marin Yupanqui',
+      jobTitle: 'Ingeniero de sistemas junior',
+      address: { '@type': 'PostalAddress', addressLocality: 'Trujillo', addressCountry: 'PE' },
+    });
+    expect(ld.sameAs).toEqual(['https://github.com/BMarin2003', 'https://www.linkedin.com/in/bmarin2003']);
+    expect(JSON.stringify(ld)).not.toMatch(/email|telephone|streetAddress|gmail/i);
   });
   it('todo sprite es decorativo', () => {
     const sprites = [...index.querySelectorAll('.spr')];
