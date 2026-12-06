@@ -44,6 +44,11 @@ export const t = {
       otrosH3: 'Otros proyectos',
       otrosLede: 'Encargos más acotados en CorAll D&R y proyectos de cursos de la UPAO.',
       cartel: { cliente: 'Cliente', origen: 'Origen', periodo: 'Período', rol: 'Rol', equipo: 'Equipo' },
+      escenas: {
+        maqinpro: { pie: 'del ingreso a la garantía', etapas: ['recepción', 'cotización', 'aprueba (QR)', 'garantía'] },
+        corall: { pie: 'la boleta y el expediente', boleta: 'BOLETA DE PAGO', lineas: ['Sueldo', 'Bonos y comisiones', 'Horas extra', 'AFP: aporte · prima · comisión', 'Renta de 5.ª', 'Neto'] },
+        comphill: { pie: 'pesaje, garita y panel' },
+      },
       oficiosKicker: '02 · STACK',
       oficiosH2: 'Herramientas por área',
       oficiosLede: 'Herramientas que he usado en trabajo real, agrupadas por área.',
@@ -110,6 +115,11 @@ export const t = {
       otrosH3: 'Other projects',
       otrosLede: 'Smaller assignments at CorAll D&R and UPAO course projects.',
       cartel: { cliente: 'Client', origen: 'Origin', periodo: 'Period', rol: 'Role', equipo: 'Team' },
+      escenas: {
+        maqinpro: { pie: 'from intake to warranty', etapas: ['intake', 'quote', 'approves (QR)', 'warranty'] },
+        corall: { pie: 'the payslip and the employee file', boleta: 'PAYSLIP', lineas: ['Salary', 'Bonuses and commissions', 'Overtime', 'Pension (AFP): contribution · premium · fee', '5th-category income tax', 'Net'] },
+        comphill: { pie: 'weighing, gate and dashboard' },
+      },
       oficiosKicker: '02 · STACK',
       oficiosH2: 'Tools by area',
       oficiosLede: 'Tools I have used in real work, grouped by area.',

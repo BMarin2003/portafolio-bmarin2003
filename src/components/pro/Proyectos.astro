@@ -3,6 +3,10 @@ import { Image } from 'astro:assets';
 import People from '../People.astro';
 import Edificio from './obra/Edificio.astro';
 import Cartel from './obra/Cartel.astro';
+import Grua from './obra/Grua.astro';
+import EscenaMaqinpro from './obra/EscenaMaqinpro.astro';
+import EscenaCorall from './obra/EscenaCorall.astro';
+import EscenaComphill from './obra/EscenaComphill.astro';
 import { peopleGroups } from '../../lib/text';
 import { periodo } from '../../lib/periodo';
 import { contenido, t, type Lang } from '../../i18n';
@@ -15,6 +19,9 @@ const x = t[lang].pro;
 const { proyectos } = contenido(lang);
 const destacados = proyectos.filter((p) => p.destacado);
 const otros = proyectos.filter((p) => !p.destacado);
+
+// la escena de cada proyecto que la tiene, por nombre
+const escenas: Record<string, typeof EscenaMaqinpro> = { MaqinPro: EscenaMaqinpro, 'Corall-ERP': EscenaCorall, Comphill: EscenaComphill };
 
 // el rol del cartel va como frase: «DESARROLLADOR ÚNICO» → «Desarrollador único»
 const frase = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
@@ -29,11 +36,14 @@ const cartel = (p: Proyecto): [string, string][] => [
 ];
 ---
 <section id="proyectos" class="seccion" aria-labelledby="proyectos-h">
+  <Grua />
   <p class="mono kicker">{x.proyectosKicker}</p>
   <h2 id="proyectos-h" class="tight">{x.proyectosH2}</h2>
   <p class="seccion-lede">{x.proyectosLede}</p>
 
-  {destacados.map((p) => (
+  {destacados.map((p) => {
+    const Escena = escenas[p.name];
+    return (
     <article class="destacado" style={colores(p)}>
       <div class="franja">
         {p.marca && <Image src={p.marca.logo} alt="" height={64} class="logo" />}
@@ -58,7 +68,7 @@ const cartel = (p: Proyecto): [string, string][] => [
           </ul>
         </div>
         <div class="lado">
-          <div class="escena" data-escena={p.name} aria-hidden="true"></div>
+          <div class="escena" data-escena={p.name} aria-hidden="true">{Escena && <Escena lang={lang} />}</div>
           <div class="cartel-y-obra">
             <Cartel filas={cartel(p)} marca={p.marca} />
             <Edificio pisos={p.construi.length} tamano="grande" luz={p.marca?.textoAcento} />
@@ -67,12 +77,15 @@ const cartel = (p: Proyecto): [string, string][] => [
         {p.challenge && <p class="reto" data-challenge><strong>{x.reto}</strong> {p.challenge}</p>}
       </div>
     </article>
-  ))}
+    );
+  })}
 
   <h3 class="otros">{x.otrosH3}</h3>
   <p class="otros-lede">{x.otrosLede}</p>
   <div class="filas">
-    {otros.map((p) => (
+    {otros.map((p) => {
+      const Escena = escenas[p.name];
+      return (
       <details class="fila" style={colores(p)}>
         <summary>
           <span class="fila-texto">
@@ -105,8 +118,10 @@ const cartel = (p: Proyecto): [string, string][] => [
             {p.stack.map((s) => <li class="mono">{s}</li>)}
           </ul>
           {p.challenge && <p class="reto" data-challenge><strong>{x.reto}</strong> {p.challenge}</p>}
+          {Escena && <div class="escena" data-escena={p.name} aria-hidden="true"><Escena lang={lang} /></div>}
         </div>
       </details>
-    ))}
+      );
+    })}
   </div>
 </section>

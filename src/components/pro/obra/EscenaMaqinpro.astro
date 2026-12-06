@@ -1,0 +1,19 @@
+---
+// MaqinPro: el equipo avanza por la cinta, de la recepción a la garantía. Va dentro de .escena (aria-hidden).
+import Sprite from '../../Sprite.astro';
+import { t, type Lang } from '../../../i18n';
+
+interface Props { lang: Lang }
+const x = t[Astro.props.lang].pro.escenas.maqinpro;
+const [recepcion, cotizacion, aprueba, garantia] = x.etapas;
+---
+<span class="pie mono">{x.pie}</span>
+<div class="etapas">
+  <div class="etapa" style="--i:0"><span class="rotulo">{recepcion}</span><b><Sprite name="capataz" anim="idle" scale={2} class="quien-recibe" /></b></div>
+  <div class="etapa" style="--i:1"><span class="rotulo">{cotizacion}</span><b><span class="bloques"><i></i><i></i><i></i><i></i></span></b></div>
+  <div class="etapa" style="--i:2"><span class="rotulo">{aprueba}</span><b><span class="qr"></span><span class="visto"></span></b></div>
+  <div class="etapa" style="--i:3"><span class="rotulo">{garantia}</span><b><span class="sello"></span></b></div>
+</div>
+<div class="cinta-taller"></div>
+<div class="carril"><span class="equipo"></span></div>
+<div class="suelo"></div>

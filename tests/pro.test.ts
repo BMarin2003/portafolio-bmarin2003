@@ -137,6 +137,34 @@ describe('/ · proyectos', () => {
   });
 });
 
+describe('/ · las obras se mueven', () => {
+  const escena = (nombre: string) => index.querySelector(`#proyectos .escena[data-escena="${nombre}"]`);
+  it('MaqinPro: el equipo pasa por 4 etapas', () => {
+    const etapas = [...(escena('MaqinPro')?.querySelectorAll('.etapa') ?? [])];
+    expect(etapas.map(text)).toEqual(['recepción', 'cotización', 'aprueba (QR)', 'garantía']);
+  });
+  it('Corall-ERP: la boleta con sus 6 líneas y el expediente', () => {
+    const e = escena('Corall-ERP');
+    const boleta = e?.querySelector('.boleta');
+    expect(text(boleta?.querySelector('.titulo'))).toBe('BOLETA DE PAGO');
+    expect([...(boleta?.querySelectorAll('.partida .concepto') ?? [])].map(text)).toEqual(['Sueldo', 'Bonos y comisiones', 'Horas extra', 'AFP: aporte · prima · comisión', 'Renta de 5.ª', 'Neto']);
+    expect(e?.querySelector('.expediente')).not.toBeNull();
+  });
+  it('Comphill: balanza, camión, garita y barras, dentro de su fila', () => {
+    const fila = [...index.querySelectorAll('#proyectos details.fila')].find((f) => text(f.querySelector('.fila-nombre')) === 'Comphill');
+    const e = fila?.querySelector('.abierto .escena[data-escena="Comphill"]');
+    expect(e?.getAttribute('aria-hidden')).toBe('true');
+    for (const sel of ['.balanza', '.camion', '.garita', '.barras']) expect(e?.querySelector(sel), sel).not.toBeNull();
+    // solo Comphill tiene escena entre los otros proyectos
+    expect(index.querySelectorAll('#proyectos details.fila .escena').length).toBe(1);
+  });
+  it('la grúa va en el encabezado de la sección', () => {
+    const grua = index.querySelector('#proyectos > .grua');
+    expect(grua?.getAttribute('aria-hidden')).toBe('true');
+    expect(grua!.compareDocumentPosition(index.querySelector('#proyectos h2')!) & 4).toBe(4);
+  });
+});
+
 describe('/ · áreas', () => {
   const areas = ['Planificación y método', 'Backend y datos', 'Frontend y diseño', 'Infraestructura y despliegue', 'Calidad y seguridad', 'Documentación y conocimiento'];
   const paneles = () => [...index.querySelectorAll('#oficios .panel-area')];

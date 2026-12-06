@@ -150,6 +150,19 @@ describe('/en/', () => {
   });
 });
 
+describe('/en/ · the scenes', () => {
+  it('los rótulos de las escenas van en inglés', () => {
+    const escena = (nombre: string) => en.querySelector(`#proyectos .escena[data-escena="${nombre}"]`);
+    expect([...(escena('MaqinPro')?.querySelectorAll('.etapa') ?? [])].map(text)).toEqual(['intake', 'quote', 'approves (QR)', 'warranty']);
+    const boleta = escena('Corall-ERP')?.querySelector('.boleta');
+    expect(text(boleta?.querySelector('.titulo'))).toBe('PAYSLIP');
+    expect([...(boleta?.querySelectorAll('.partida .concepto') ?? [])].map(text)).toEqual(['Salary', 'Bonuses and commissions', 'Overtime', 'Pension (AFP): contribution · premium · fee', '5th-category income tax', 'Net']);
+    expect(escena('Comphill')?.querySelector('.camion')).not.toBeNull();
+    const pies = [...en.querySelectorAll('#proyectos .escena .pie')].map(text);
+    expect(pies).toEqual(['from intake to warranty', 'the payslip and the employee file', 'weighing, gate and dashboard']);
+  });
+});
+
 describe('/en/ · the door', () => {
   const band = () => en.querySelector('section.puerta-band');
   it('the band has its h2 and one link to the house, named', () => {

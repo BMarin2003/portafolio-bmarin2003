@@ -1,0 +1,15 @@
+---
+// Comphill: el camión entra a la balanza, la garita lee el QR y suben las barras del panel. Va dentro de .escena (aria-hidden).
+import Sprite from '../../Sprite.astro';
+import { t, type Lang } from '../../../i18n';
+
+interface Props { lang: Lang }
+const x = t[Astro.props.lang].pro.escenas.comphill;
+---
+<span class="pie mono">{x.pie}</span>
+<div class="balanza"></div>
+<div class="camion"><span class="caja"></span><span class="cabina"></span></div>
+<div class="garita"><span class="lector mono">QR</span></div>
+<Sprite name="electricista" anim="idle" scale={2} class="quien-vigila" />
+<div class="barras"><i style="--i:0;--h:40%"></i><i style="--i:1;--h:80%"></i><i style="--i:2;--h:60%"></i><i style="--i:3;--h:100%"></i></div>
+<div class="suelo"></div>

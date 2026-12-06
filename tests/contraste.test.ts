@@ -21,6 +21,8 @@ const cieloNoche = css('puerta.css').match(/\.puerta-noche \{[^}]*background: (#
 const sobreMarca = css('proyectos.css').match(/--sobre-marca:\s*(#[0-9a-f]{6})/i)![1];
 const upao = css('proyectos.css').match(/--upao-texto:\s*(#[0-9a-f]{6})/i)![1];
 const marcas = proyectos.flatMap((p) => (p.marca ? [[p.name, p.marca] as const] : []));
+const marca = (nombre: string) => proyectos.find((p) => p.name === nombre)!.marca!;
+const [apagado, papel, tinta] = ['apagado', 'papel', 'tinta'].map((v) => css('proyectos.css').match(new RegExp(`--${v}:\\s*(#[0-9a-f]{6})`, 'i'))![1]);
 const fichaFondo = css('casa.css').match(/\.ficha-titulo \{[^}]*background: (#[0-9a-f]{6})/i)![1];
 
 // [texto, fondo, dónde]. Todo texto del sitio es «normal» para AA (4,5:1), aunque haya títulos grandes.
@@ -45,6 +47,11 @@ const pares: [string, string, string][] = [
   ]),
   [upao, tk.bg, 'etiqueta UPAO sobre bg'],
   [upao, tk.panel, 'etiqueta UPAO sobre panel'],
+  // Las escenas: rótulos sobre su fondo, la boleta de Corall-ERP y el «QR» de la garita de Comphill.
+  [tk.muted, apagado, 'escenas: rótulos'],
+  [tinta, papel, 'boleta: líneas'],
+  [marca('Corall-ERP').fondo, papel, 'boleta: título con el color de la app'],
+  [marca('Comphill').textoAcento, tk.line, 'garita: QR'],
 ];
 
 describe('contraste AA de los tokens', () => {

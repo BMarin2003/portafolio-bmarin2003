@@ -35,7 +35,7 @@ Ambos deben conocerlo en lo profesional y en lo personal; ninguno de los dos lad
 
 - **`/` (profesional):**
   - Presentación con una escena de la cuadrilla trabajando.
-  - Proyectos de CorAll en los que Bryan formó parte: Totem Multimedia, CCAE, MaqinPro, Comphill y Corall-ERP. Cada uno lleva el monigote de su área, cuenta qué hizo Bryan y, cuando él lo da, "el reto": un obstáculo concreto y cómo se resolvió.
+  - «Experiencia»: siete proyectos, cada uno con su origen como etiqueta (CorAll D&R o UPAO y su curso). Primero, grandes, los dos donde Bryan más diseñó y decidió: MaqinPro y Corall-ERP, con los colores de su app, lo que construyó (un piso de su edificio por módulo), el cartel de obra y una escena animada de su flujo principal. Debajo, «Otros proyectos» en lista compacta: Comphill, Totem Multimedia, CCAE y los dos de cursos de la UPAO; cada fila se abre con qué hizo Bryan y con quién. Donde Bryan lo da, "el reto": un obstáculo concreto y cómo se resolvió.
   - Las seis áreas con las herramientas y tecnologías exactas que Bryan usó en trabajo real (sacadas de sus repos): planificación y método, backend y datos, frontend y diseño, infraestructura y despliegue, calidad y seguridad, y documentación y conocimiento. Cada área muestra la formación verificable que la respalda, cuando la hay. La lista crece con la experiencia de Bryan.
   - "Con IA, sin dejar de aprender": cómo trabaja con Claude, dónde la IA no alcanza y cómo aprende usándola.
   - La puerta a la casa.
