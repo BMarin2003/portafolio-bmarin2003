@@ -56,14 +56,18 @@ describe('/ · proyectos', () => {
       expect([...a.querySelectorAll('.stack li')].map(text), p.name).toEqual(p.stack);
       expect(text(a.querySelector('[data-challenge]')), p.name).toBe(`El reto: ${p.challenge}`);
       const cartel = a.querySelector('dl.cartel');
-      expect([...(cartel?.querySelectorAll('dt') ?? [])].map(text), p.name).toEqual(['Cliente', 'Origen', 'Período', 'Rol', 'Equipo']);
+      expect([...(cartel?.querySelectorAll('dt') ?? [])].map(text), p.name).toEqual(['Cliente', 'Origen', 'Período', 'Rol', 'Equipo', 'Supervisión', 'Gerencia']);
       expect([...(cartel?.querySelectorAll('dd') ?? [])].map(text), p.name).toEqual([
         p.cliente,
         p.origen.nombre,
         periodo(p.desde, p.hasta, 'es'),
         frase(p.rol),
         p.people.companeros.map((c) => c.name).join(' · '),
+        p.people.supervisores.map((c) => c.name).join(' · '),
+        p.people.gerentes.map((c) => c.name).join(' · '),
       ]);
+      const cartelText = text(cartel);
+      [...p.people.companeros, ...p.people.supervisores, ...p.people.gerentes].forEach((q) => expect(cartelText, `${p.name}: ${q.name}`).toContain(q.name));
       expect(a.querySelectorAll('.edificio .piso').length, p.name).toBe(p.construi.length);
       const img = a.querySelector('img');
       expect(img, p.name).not.toBeNull();
@@ -71,6 +75,18 @@ describe('/ · proyectos', () => {
       expect(a.querySelector('.escena')?.getAttribute('data-escena'), p.name).toBe(p.name);
     });
     expect(text(destacados()[0].querySelector('dl.cartel dd:nth-of-type(4)'))).toBe('Desarrollador único');
+  });
+  it('cada persona con url es un enlace a esa url dentro de #proyectos', () => {
+    const personas = proyectos.flatMap((p) => [...p.people.companeros, ...p.people.supervisores, ...p.people.gerentes]).filter((q) => q.url);
+    expect(personas.length).toBeGreaterThan(0);
+    personas.forEach((q) => {
+      const a = [...sec().querySelectorAll('a')].find((l) => l.getAttribute('href') === q.url);
+      expect(text(a), q.name).toBe(q.name);
+    });
+    dest.forEach((p, i) => {
+      p.people.companeros.filter((q) => q.url).forEach((q) =>
+        expect(destacados()[i].querySelector(`dl.cartel a[href="${q.url}"]`), `${p.name}: ${q.name}`).not.toBeNull());
+    });
   });
   it('MaqinPro muestra sus 4 hitos', () => {
     const hitos = [...destacados()[0].querySelectorAll('.hitos li')].map(text);

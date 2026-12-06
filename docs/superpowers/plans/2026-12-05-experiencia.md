@@ -44,7 +44,7 @@
 ### Task 1: Los datos de Experiencia
 
 **Files:**
-- Create: `src/assets/marcas/maqinpro.png`, `src/assets/marcas/corall.png`, `src/assets/marcas/comphill.png`. Se copian de `C:/Users/bryan/AppData/Local/Temp/claude/f48863e5106bec49/3a1c31c4-a889-4306-a5bc-e2eeceb65887/scratchpad/logos/`: `maqinpro.png`, `corall-blanco.png` y `comphill-texto-blanco.png`, reducidos con sharp a 320 px de ancho.
+- Create: `src/assets/marcas/maqinpro.png`, `src/assets/marcas/corall.png`, `src/assets/marcas/comphill.png`. Se copian de los logos que dejó el controlador: `maqinpro.png`, `corall-blanco.png` y `comphill-texto-blanco.png`, reducidos con sharp a 320 px de ancho.
 - Modify: `src/data/site.ts`, `src/data/site.en.ts`, `src/i18n.ts` (`contenido`: `corall` → `proyectos`), `src/components/pro/Oficios.astro` (fuentes), `src/components/pro/Proyectos.astro` (solo lo mínimo para que compile y siga funcionando con los datos nuevos; la Task 2 lo rehace).
 - Test: `tests/data.test.ts`, `tests/en.test.ts`, `tests/pro.test.ts` (solo lo que fija nombres o campos viejos).
 

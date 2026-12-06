@@ -48,10 +48,13 @@ describe('rutas', () => {
 
 describe('datos en inglés', () => {
   it('cambian solo los textos: mismas personas, sprites, etiquetas y enlaces', () => {
-    expect(proyectosEn.map((p) => p.name)).toEqual(proyectos.map((p) => p.name));
+    expect(proyectosEn.slice(0, 5).map((p) => p.name)).toEqual(proyectos.slice(0, 5).map((p) => p.name));
+    expect(proyectosEn.slice(5).map((p) => p.name)).toEqual(['IoT attendance control', 'Face recognition']);
     proyectos.forEach((p, i) => {
       const en = proyectosEn[i];
-      expect(en).toMatchObject({ name: p.name, sprite: p.sprite, people: p.people, stack: p.stack, desde: p.desde });
+      const upao = p.origen.tipo === 'curso';
+      expect(en.name === p.name, p.name).toBe(!upao);
+      expect(en).toMatchObject({ sprite: p.sprite, people: p.people, stack: p.stack, desde: p.desde });
       expect(en.marca).toBe(p.marca);
       expect(en.hasta).toBe(p.hasta);
       expect(en.did).not.toBe(p.did);
@@ -92,7 +95,7 @@ describe('/en/', () => {
   it('muestra Experience en inglés: destacados, cartel y otros proyectos', () => {
     expect(text(en.querySelector('h1'))).toBe('I build web systems end to end.');
     expect(text(en.querySelector('#proyectos h2'))).toBe('Experience');
-    expect(text(en.querySelector('#proyectos > p.seccion-lede'))).toBe('Seven projects: five at CorAll D&R and two from UPAO courses. First, the two where I did the most design, architecture and workflow decisions.');
+    expect(text(en.querySelector('#proyectos > p.seccion-lede'))).toBe('Seven projects: five at CorAll D&R and two from UPAO courses. First, the two where I did the most design work and made the architecture and workflow decisions.');
     expect(text(en.querySelector('header a[href="#proyectos"]'))).toBe('experience');
     const dest = proyectosEn.filter((p) => p.destacado);
     const otros = proyectosEn.filter((p) => !p.destacado);
@@ -106,7 +109,11 @@ describe('/en/', () => {
       expect([...a.querySelectorAll('ul.construi li')].map(text), p.name).toEqual(p.construi);
       expect([...a.querySelectorAll('.stack li')].map(text), p.name).toEqual(p.stack);
       expect(text(a.querySelector('[data-challenge]')), p.name).toBe(`The challenge: ${p.challenge}`);
-      expect([...a.querySelectorAll('dl.cartel dt')].map(text), p.name).toEqual(['Client', 'Origin', 'Period', 'Role', 'Team']);
+      expect([...a.querySelectorAll('dl.cartel dt')].map(text), p.name).toEqual(['Client', 'Origin', 'Period', 'Role', 'Team', 'Supervision', 'Management']);
+      const cartelText = text(a.querySelector('dl.cartel'));
+      [...p.people.companeros, ...p.people.supervisores, ...p.people.gerentes].forEach((q) => expect(cartelText, `${p.name}: ${q.name}`).toContain(q.name));
+      [...p.people.companeros, ...p.people.supervisores, ...p.people.gerentes].filter((q) => q.url).forEach((q) =>
+        expect(text(a.querySelector(`dl.cartel a[href="${q.url}"]`)), `${p.name}: ${q.name}`).toBe(q.name));
       expect(text(a.querySelector('dl.cartel dd:nth-of-type(3)')), p.name).toBe(periodo(p.desde, p.hasta, 'en'));
       expect(a.querySelectorAll('.edificio .piso').length, p.name).toBe(p.construi.length);
       expect(a.querySelector('img')?.getAttribute('alt'), p.name).toBe('');
@@ -208,7 +215,7 @@ describe('/en/ · areas', () => {
     });
   });
   it('Used on, everyday tools and the credential', () => {
-    expect(text(paneles()[1])).toContain('Used on: Reconocimiento facial, Totem Multimedia, Corall-ERP, MaqinPro, Comphill. The number: how many projects (in Experience and this site) I used it on.');
+    expect(text(paneles()[1])).toContain('Used on: Face recognition, Totem Multimedia, Corall-ERP, MaqinPro, Comphill. The number: how many projects (in Experience and this site) I used it on.');
     expect(text(paneles()[3])).toContain('Used on: This site.');
     expect(text(paneles()[5])).toContain('Everyday tools; not part of the stack of the projects listed.');
     expect(text(paneles()[0])).toContain(oficiosEn[0].cert);

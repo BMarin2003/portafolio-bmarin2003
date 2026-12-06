@@ -4,7 +4,7 @@ import type { Credit, Oficio, Proyecto } from './site';
 const corallDR = { tipo: 'empresa', nombre: 'CorAll D&R' } as const;
 
 /** El inglés reemplaza solo los textos; personas, marcas, períodos, stack y enlaces salen de site.ts, así no se desfasan. */
-const textos: Record<string, Pick<Proyecto, 'rol' | 'origen' | 'cliente' | 'resumen' | 'did' | 'challenge' | 'construi' | 'hitos'>> = {
+const textos: Record<string, Pick<Proyecto, 'name' | 'rol' | 'origen' | 'cliente' | 'resumen' | 'did' | 'challenge' | 'construi' | 'hitos'>> = {
   MaqinPro: {
     rol: 'SOLE DEVELOPER',
     origen: corallDR,
@@ -72,6 +72,7 @@ const textos: Record<string, Pick<Proyecto, 'rol' | 'origen' | 'cliente' | 'resu
     construi: ['Design of a couple of interfaces for its extranet.'],
   },
   'Control de asistencia IoT': {
+    name: 'IoT attendance control',
     rol: 'ADMIN APP',
     origen: { tipo: 'curso', nombre: 'UPAO · Internet of Things' },
     resumen: 'Admin app of an attendance system: workers, fingerprints with an ESP32 and RFID cards.',
@@ -84,6 +85,7 @@ const textos: Record<string, Pick<Proyecto, 'rol' | 'origen' | 'cliente' | 'resu
     ],
   },
   'Reconocimiento facial': {
+    name: 'Face recognition',
     rol: 'API AND MODEL',
     origen: { tipo: 'curso', nombre: 'UPAO · Computer Perception' },
     resumen: 'API that registers people with their photo and recognizes them: detection with OpenCV, LBP features and nearest neighbor, with the photos in S3.',

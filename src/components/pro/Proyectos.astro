@@ -10,7 +10,7 @@ import EscenaComphill from './obra/EscenaComphill.astro';
 import { peopleGroups } from '../../lib/text';
 import { periodo } from '../../lib/periodo';
 import { contenido, t, type Lang } from '../../i18n';
-import type { Proyecto } from '../../data/site';
+import type { Person, Proyecto } from '../../data/site';
 import '../../styles/proyectos.css';
 
 interface Props { lang?: Lang }
@@ -27,13 +27,18 @@ const escenas: Record<string, typeof EscenaMaqinpro> = { MaqinPro: EscenaMaqinpr
 const frase = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 const colores = (p: Proyecto) =>
   p.marca && `--marca:${p.marca.fondo};--acento:${p.marca.acento};--acento-texto:${p.marca.textoAcento}`;
-const cartel = (p: Proyecto): [string, string][] => [
-  [x.cartel.cliente, p.cliente ?? ''],
-  [x.cartel.origen, p.origen.nombre],
-  [x.cartel.periodo, periodo(p.desde, p.hasta, lang)],
-  [x.cartel.rol, frase(p.rol)],
-  [x.cartel.equipo, p.people.companeros.map((c) => c.name).join(' · ')],
-];
+const cartel = (p: Proyecto): [string, string | Person[]][] => {
+  const filas: [string, string | Person[]][] = [
+    [x.cartel.cliente, p.cliente ?? ''],
+    [x.cartel.origen, p.origen.nombre],
+    [x.cartel.periodo, periodo(p.desde, p.hasta, lang)],
+    [x.cartel.rol, frase(p.rol)],
+    [x.cartel.equipo, p.people.companeros],
+  ];
+  if (p.people.supervisores.length) filas.push([x.cartel.supervision, p.people.supervisores]);
+  if (p.people.gerentes.length) filas.push([x.cartel.gerencia, p.people.gerentes]);
+  return filas;
+};
 ---
 <section id="proyectos" class="seccion" aria-labelledby="proyectos-h">
   <Grua />

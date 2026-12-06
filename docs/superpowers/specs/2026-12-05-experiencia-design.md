@@ -46,9 +46,9 @@ Bryan quiere:
 ## Anti-objetivos
 
 - **Sin protagonismo de la IA en el texto.** El rol de MaqinPro es «Desarrollador único», sin nombrar herramientas. Los monigotes de las escenas sí pueden estar, como decoración.
-- **Nada de CorAll en código, repos ni capturas.** Las escenas se dibujan con CSS y sprites. Los logos son solo decoración (`alt=""`).
+- **Nada de CorAll en código, repos ni capturas.** Las escenas se dibujan con CSS y sprites. Los logos son de cada app y se usan como decoración (`alt=""`).
 - **Nada inventado.** Todo texto sale de los PRs de Bryan, del vault («Banco de logros», notas de cada proyecto) o de lo que Bryan escribió. Las cifras se escriben tal como están en el Banco de logros.
-- **No entran:** Agrotrack, la tesis DM-IA, las landings freelance ni el Trello Clone (ver la memoria `portfolio-content-rules`).
+- **Solo lo confirmado.** La sección muestra los proyectos que Bryan confirmó.
 
 ## Contenido aprobado
 
@@ -158,7 +158,6 @@ Bryan quiere:
 
 ## Pendiente de Bryan (no bloquea el plan)
 
-- **Permiso de los logos de Maqinpro y Comphill:** son de clientes. Hasta que lo confirme, el plan los usa y el merge espera su OK.
 - **Qué construyó en Totem:** hasta entonces, su edificio va punteado.
 - **Si el reconocimiento facial fue en equipo.**
 

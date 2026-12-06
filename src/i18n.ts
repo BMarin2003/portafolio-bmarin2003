@@ -43,7 +43,7 @@ export const t = {
       construi: 'Lo que construí',
       otrosH3: 'Otros proyectos',
       otrosLede: 'Encargos más acotados en CorAll D&R y proyectos de cursos de la UPAO.',
-      cartel: { cliente: 'Cliente', origen: 'Origen', periodo: 'Período', rol: 'Rol', equipo: 'Equipo' },
+      cartel: { cliente: 'Cliente', origen: 'Origen', periodo: 'Período', rol: 'Rol', equipo: 'Equipo', supervision: 'Supervisión', gerencia: 'Gerencia' },
       escenas: {
         maqinpro: { pie: 'del ingreso a la garantía', etapas: ['recepción', 'cotización', 'aprueba (QR)', 'garantía'] },
         corall: { pie: 'la boleta y el expediente', boleta: 'BOLETA DE PAGO', lineas: ['Sueldo', 'Bonos y comisiones', 'Horas extra', 'AFP: aporte · prima · comisión', 'Renta de 5.ª', 'Neto'] },
@@ -109,12 +109,12 @@ export const t = {
       proyectosKicker: '01 · EXPERIENCE',
       proyectosH2: 'Experience',
       reto: 'The challenge:',
-      proyectosLede: 'Seven projects: five at CorAll D&R and two from UPAO courses. First, the two where I did the most design, architecture and workflow decisions.',
+      proyectosLede: 'Seven projects: five at CorAll D&R and two from UPAO courses. First, the two where I did the most design work and made the architecture and workflow decisions.',
       detalle: 'what I did and with whom',
       construi: 'What I built',
       otrosH3: 'Other projects',
       otrosLede: 'Smaller assignments at CorAll D&R and UPAO course projects.',
-      cartel: { cliente: 'Client', origen: 'Origin', periodo: 'Period', rol: 'Role', equipo: 'Team' },
+      cartel: { cliente: 'Client', origen: 'Origin', periodo: 'Period', rol: 'Role', equipo: 'Team', supervision: 'Supervision', gerencia: 'Management' },
       escenas: {
         maqinpro: { pie: 'from intake to warranty', etapas: ['intake', 'quote', 'approves (QR)', 'warranty'] },
         corall: { pie: 'the payslip and the employee file', boleta: 'PAYSLIP', lineas: ['Salary', 'Bonuses and commissions', 'Overtime', 'Pension (AFP): contribution · premium · fee', '5th-category income tax', 'Net'] },
