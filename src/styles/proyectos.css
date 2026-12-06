@@ -5,12 +5,13 @@
   --sobre-marca: #f2f2f2; /* texto sobre el color de cada app */
   --upao-texto: #9cc6e0;
   --upao-borde: #3f6e8a;
+  --apagado: #1b212b; /* ventanas apagadas y fondo de la escena */
 }
 
 /* comunes a destacados y filas */
 .stack { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
 .stack li { padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 12px; color: var(--text-2); }
-.construi-h { margin: 0 0 8px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.construi-h, .hice-h { margin: 0 0 8px; font-size: 12px; font-weight: 500; color: var(--muted); }
 .construi { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; }
 .construi li { display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--text); }
 .construi li::before { content: ""; flex: none; width: 12px; height: 9px; margin-top: 6px; background: var(--acento, var(--line-2)); border: 2px solid var(--line-2); }
@@ -25,10 +26,10 @@
 .edificio.grande { --w: 96px; }
 .edificio.chico { --w: 64px; }
 .edificio.chico .piso { height: 16px; }
-.edificio.chico .piso i { width: 8px; height: 6px; background: #1b212b; }
+.edificio.chico .piso i { width: 8px; height: 6px; background: var(--apagado); }
 .fila[open] .edificio.chico .piso i { background: var(--luz, var(--accent)); }
 .edificio.sin-dato .piso { border-style: dashed; background: transparent; }
-.edificio.sin-dato .piso i { background: #1b212b; }
+.edificio.sin-dato .piso i { background: var(--apagado); }
 
 /* el cartel de obra */
 .cartel-obra { position: relative; flex: 1 1 220px; min-width: 0; padding-bottom: 30px; }
@@ -52,7 +53,7 @@
 .hitos .cifra { color: var(--acento-texto); }
 .lado { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 /* la escena se llena en la Task 3; ya ocupa su alto para que nada salte */
-.escena { position: relative; height: 210px; overflow: hidden; background: #1b212b; border: 3px solid var(--line-2); border-radius: 6px; }
+.escena { position: relative; height: 210px; overflow: hidden; background: var(--apagado); border: 3px solid var(--line-2); border-radius: 6px; }
 .cartel-y-obra { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
 .cartel-y-obra .edificio { margin-left: auto; margin-right: auto; }
 .destacado .reto { padding-top: 16px; border-top: 1px solid var(--line); }
@@ -82,4 +83,5 @@
 .fila .resumen { display: block; font-size: 15px; line-height: 1.5; color: var(--text-2); max-width: 760px; }
 .abierto { display: grid; gap: 14px; padding: 4px 8px 24px; }
 .abierto .construi { margin: 0; }
+.did { margin: 0 0 10px; font-size: 15px; line-height: 1.6; color: var(--text-2); max-width: 760px; }
 .gente { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }

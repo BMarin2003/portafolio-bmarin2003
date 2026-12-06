@@ -88,6 +88,11 @@ const cartel = (p: Proyecto): [string, string][] => [
           <Edificio pisos={p.construi.length} tamano="chico" luz={p.marca?.textoAcento} />
         </summary>
         <div class="abierto">
+          <div class="hice">
+            <h4 class="mono hice-h">{x.detalle}</h4>
+            <p class="did">{p.did}</p>
+            {peopleGroups(p.people, lang).length > 0 && <p class="gente"><People people={p.people} lang={lang} /></p>}
+          </div>
           {p.construi.length > 0 && (
             <Fragment>
               <h4 class="mono construi-h">{x.construi}</h4>
@@ -99,7 +104,6 @@ const cartel = (p: Proyecto): [string, string][] => [
           <ul class="stack">
             {p.stack.map((s) => <li class="mono">{s}</li>)}
           </ul>
-          {peopleGroups(p.people, lang).length > 0 && <p class="gente"><People people={p.people} lang={lang} /></p>}
           {p.challenge && <p class="reto" data-challenge><strong>{x.reto}</strong> {p.challenge}</p>}
         </div>
       </details>

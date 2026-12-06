@@ -122,6 +122,9 @@ describe('/en/', () => {
       expect(text(f.querySelector('summary .origen')), p.name).toBe(p.origen.nombre);
       expect(text(f.querySelector('summary .resumen')), p.name).toBe(p.resumen);
       expect([...f.querySelectorAll('.abierto .stack li')].map(text), p.name).toEqual(p.stack);
+      expect(text(f.querySelector('.abierto .hice-h')), p.name).toBe('what I did and with whom');
+      expect(text(f.querySelector('.abierto .did')), p.name).toBe(p.did);
+      if (p.name === 'Totem Multimedia') expect(f.querySelector('ul.construi'), p.name).toBeNull();
       if (peopleGroups(p.people, 'en').length > 0) expect(text(f.querySelector('.abierto')), p.name).toContain('Team: ');
       if (p.challenge) expect(text(f.querySelector('[data-challenge]')), p.name).toBe(`The challenge: ${p.challenge}`);
     });

@@ -94,6 +94,12 @@ describe('/ · proyectos', () => {
       expect(text(s?.querySelector('.resumen')), p.name).toBe(p.resumen);
       expect(s?.querySelectorAll('.edificio .piso').length, p.name).toBe(p.construi.length || 2);
       const dentro = f.querySelector('.abierto');
+      const hice = dentro?.querySelector('.hice');
+      expect(text(hice?.querySelector('.hice-h')), p.name).toBe('qué hice y con quién');
+      expect(text(hice?.querySelector('.did')), p.name).toBe(p.did);
+      // qué hice va antes de lo que construí
+      const ul = dentro?.querySelector('ul.construi');
+      if (ul) expect(hice!.compareDocumentPosition(ul) & 4, p.name).toBe(4);
       expect([...(dentro?.querySelectorAll('ul.construi li') ?? [])].map(text), p.name).toEqual(p.construi);
       expect(Boolean(dentro?.querySelector('.construi-h')), p.name).toBe(p.construi.length > 0);
       expect([...(dentro?.querySelectorAll('.stack li') ?? [])].map(text), p.name).toEqual(p.stack);
@@ -108,6 +114,10 @@ describe('/ · proyectos', () => {
   it('el edificio de Totem sale punteado', () => {
     const totem = filas()[otros.findIndex((p) => p.name === 'Totem Multimedia')];
     expect(totem.querySelector('.edificio')?.classList.contains('sin-dato')).toBe(true);
+    // sin módulos, la fila igual cuenta qué hizo
+    const totemP = otros.find((p) => p.name === 'Totem Multimedia')!;
+    expect(text(totem.querySelector('.abierto .did'))).toBe(totemP.did);
+    expect(totem.querySelector('ul.construi, .construi-h')).toBeNull();
     expect(index.querySelectorAll('#proyectos .edificio.sin-dato').length).toBe(1);
   });
   it('edificios, escenas y grúa son decorativos y no se enfocan', () => {
