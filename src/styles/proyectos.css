@@ -43,8 +43,10 @@
 .pata + .pata { left: auto; right: 34px; }
 
 /* destacados: franja con el color y el logo de la app, cuerpo en dos columnas */
-/* overflow: clip y no hidden: hidden lo vuelve contenedor de scroll y el edificio no vería el scroll de la página */
+/* overflow: clip y no hidden: hidden lo vuelve contenedor de scroll y el edificio no vería el scroll de la página.
+   hidden queda de respaldo en @supports, porque el minificador borra un `overflow: hidden` que va antes de clip */
 .destacado { margin-bottom: 28px; border: 1px solid var(--line); border-radius: 14px; overflow: clip; background: var(--panel); }
+@supports not (overflow: clip) { .destacado { overflow: hidden; } }
 .franja { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 16px 22px; background: var(--marca); border-bottom: 4px solid var(--acento); }
 .franja .logo { height: 34px; width: auto; }
 .franja .meta { margin-left: auto; font-size: 12px; color: var(--sobre-marca); }
@@ -175,7 +177,7 @@
 }
 
 /* pausa con el puntero encima */
-.escena:hover :is(*, *::before, *::after) { animation-play-state: paused; }
+.escena:hover, .escena:hover *, .escena:hover *::before, .escena:hover *::after { animation-play-state: paused; }
 
 @keyframes exp-cinta { to { background-position-x: 20px; } }
 /* el equipo se detiene en cada etapa: 4 paradas en 8 s */
