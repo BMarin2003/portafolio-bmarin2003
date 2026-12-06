@@ -140,7 +140,7 @@ export const proyectos: Proyecto[] = [
     hasta: '2026-04',
     resumen: 'Mi primer proyecto en CorAll: construí funcionalidades y presenté cada avance al cliente.',
     did: 'Mi rol fue de desarrollador: construir las funcionalidades asignadas y presentar cada avance al cliente, explicando qué cambiaba y por qué. Fue mi primer producto real, con revisión constante y entregas para usuarios finales.',
-    challenge: 'adaptarme a una forma de trabajar muy distinta a la de la universidad: frameworks y tecnologías nuevas, y herramientas como Tailscale e Infisical.',
+    challenge: 'adaptarme a una forma de trabajar muy distinta a la de la universidad: frameworks y tecnologías nuevas, herramientas como Tailscale e Infisical y la IA bien usada como herramienta de trabajo.',
     construi: [],
     people: {
       companeros: [p('Hugo Marquez'), p('Luis Mostacero')],

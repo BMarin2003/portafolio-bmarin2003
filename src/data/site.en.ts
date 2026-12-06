@@ -61,7 +61,7 @@ const textos: Record<string, Pick<Proyecto, 'rol' | 'origen' | 'cliente' | 'resu
     origen: corallDR,
     resumen: 'My first project at CorAll: I built features and presented each step forward to the client.',
     did: 'My role was developer: building the features assigned to me and presenting each step forward to the client, explaining what changed and why. It was my first real product, with constant review and deliveries for end users.',
-    challenge: 'adapting to a way of working very different from university: new frameworks and technologies, and tools like Tailscale and Infisical.',
+    challenge: 'adapting to a way of working very different from university: new frameworks and technologies, tools like Tailscale and Infisical, and using AI well as a work tool.',
     construi: [],
   },
   CCAE: {

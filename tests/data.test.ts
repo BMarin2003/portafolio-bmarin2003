@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bands, comoTrabajo, games, manuales, oficios, proyectos, screens } from '../src/data/site';
+import type { Proyecto } from '../src/data/site';
+import { proyectosEn } from '../src/data/site.en';
 import { spriteMeta } from '../src/lib/sprite-meta';
 
 describe('oficios', () => {
@@ -54,8 +56,10 @@ describe('proyectos de Experiencia', () => {
   it('ya no llevan commits', () => {
     for (const p of proyectos) expect(p, p.name).not.toHaveProperty('commits');
   });
-  it('ningún texto da protagonismo a la IA', () => {
-    for (const p of proyectos) for (const t of textos({ ...p, marca: undefined })) expect(t, p.name).not.toMatch(/Claude|IA\b|inteligencia artificial/);
+  it('rol, resumen, construi e hitos no dan protagonismo a la IA (es y en)', () => {
+    const vistos = (p: Proyecto) => textos([p.rol, p.resumen, p.construi, p.hitos]);
+    for (const p of proyectos) for (const t of vistos(p)) expect(t, p.name).not.toMatch(/Claude|IA\b|inteligencia artificial/);
+    for (const p of proyectosEn) for (const t of vistos(p)) expect(t, p.name).not.toMatch(/Claude|\bAI\b|artificial intelligence/i);
   });
   it('períodos', () => {
     const per = Object.fromEntries(proyectos.map((p) => [p.name, [p.desde, p.hasta]]));
