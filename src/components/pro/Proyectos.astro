@@ -1,47 +1,108 @@
 ---
-import Sprite from '../Sprite.astro';
+import { Image } from 'astro:assets';
 import People from '../People.astro';
+import Edificio from './obra/Edificio.astro';
+import Cartel from './obra/Cartel.astro';
 import { peopleGroups } from '../../lib/text';
 import { periodo } from '../../lib/periodo';
 import { contenido, t, type Lang } from '../../i18n';
+import type { Proyecto } from '../../data/site';
 import '../../styles/proyectos.css';
 
 interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
 const x = t[lang].pro;
 const { proyectos } = contenido(lang);
+const destacados = proyectos.filter((p) => p.destacado);
+const otros = proyectos.filter((p) => !p.destacado);
+
+// el rol del cartel va como frase: «DESARROLLADOR ÚNICO» → «Desarrollador único»
+const frase = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
+const colores = (p: Proyecto) =>
+  p.marca && `--marca:${p.marca.fondo};--acento:${p.marca.acento};--acento-texto:${p.marca.textoAcento}`;
+const cartel = (p: Proyecto): [string, string][] => [
+  [x.cartel.cliente, p.cliente ?? ''],
+  [x.cartel.origen, p.origen.nombre],
+  [x.cartel.periodo, periodo(p.desde, p.hasta, lang)],
+  [x.cartel.rol, frase(p.rol)],
+  [x.cartel.equipo, p.people.companeros.map((c) => c.name).join(' · ')],
+];
 ---
 <section id="proyectos" class="seccion" aria-labelledby="proyectos-h">
   <p class="mono kicker">{x.proyectosKicker}</p>
   <h2 id="proyectos-h" class="tight">{x.proyectosH2}</h2>
   <p class="seccion-lede">{x.proyectosLede}</p>
-  <div class="recorrido">
-    <div class="linea" aria-hidden="true"></div>
-    <div class="caminante" aria-hidden="true"><Sprite name="bryan" anim="walk" scale={2} paused /></div>
-    {proyectos.map((p) => (
-      <article class="hito">
-        <div class="panel tarjeta">
-          <span class="mono area">{p.rol}</span>
+
+  {destacados.map((p) => (
+    <article class="destacado" style={colores(p)}>
+      <div class="franja">
+        {p.marca && <Image src={p.marca.logo} alt="" height={64} class="logo" />}
+        <span class="mono meta">{periodo(p.desde, p.hasta, lang)} · {p.origen.nombre}</span>
+      </div>
+      <div class="cuerpo">
+        <div class="texto">
+          <span class="mono rol">{p.rol}</span>
           <h3>{p.name}</h3>
           <p class="resumen">{p.resumen}</p>
+          {p.hitos && (
+            <ul class="hitos">
+              {p.hitos.map((h) => <li class="mono"><span class="cifra">{h.cifra}</span> {h.texto}</li>)}
+            </ul>
+          )}
+          <h4 class="mono construi-h">{x.construi}</h4>
+          <ul class="construi">
+            {p.construi.map((c) => <li>{c}</li>)}
+          </ul>
           <ul class="stack">
             {p.stack.map((s) => <li class="mono">{s}</li>)}
           </ul>
-          <details>
-            <summary class="mono">{x.detalle}</summary>
-            <div class="detalle">
-              <p>{p.did}</p>
-              {peopleGroups(p.people).length > 0 && <p><People people={p.people} lang={lang} /></p>}
-              {p.challenge && <p data-challenge><strong>{x.reto}</strong> {p.challenge}</p>}
-            </div>
-          </details>
         </div>
-        <div class="nodo">
-          <span class="punto" aria-hidden="true"></span>
-          <p class="mono cuando"><span class="periodo">{periodo(p.desde, p.hasta, lang)}</span></p>
-          <Sprite name={p.sprite} anim="action" scale={2} class="act" />
+        <div class="lado">
+          <div class="escena" data-escena={p.name} aria-hidden="true"></div>
+          <div class="cartel-y-obra">
+            <Cartel filas={cartel(p)} marca={p.marca} />
+            <Edificio pisos={p.construi.length} tamano="grande" luz={p.marca?.textoAcento} />
+          </div>
         </div>
-      </article>
+        {p.challenge && <p class="reto" data-challenge><strong>{x.reto}</strong> {p.challenge}</p>}
+      </div>
+    </article>
+  ))}
+
+  <h3 class="otros">{x.otrosH3}</h3>
+  <p class="otros-lede">{x.otrosLede}</p>
+  <div class="filas">
+    {otros.map((p) => (
+      <details class="fila" style={colores(p)}>
+        <summary>
+          <span class="fila-texto">
+            <span class="fila-meta">
+              <span class:list={['mono origen', p.origen.tipo === 'curso' && 'upao']}>{p.origen.nombre}</span>
+              <span class="mono cuando">{periodo(p.desde, p.hasta, lang)} · {p.rol}</span>
+            </span>
+            <span class="fila-nombre">
+              {p.marca && <Image src={p.marca.logo} alt="" height={36} class="logo-chico" />}{p.name}
+            </span>
+            <span class="resumen">{p.resumen}</span>
+          </span>
+          <Edificio pisos={p.construi.length} tamano="chico" luz={p.marca?.textoAcento} />
+        </summary>
+        <div class="abierto">
+          {p.construi.length > 0 && (
+            <Fragment>
+              <h4 class="mono construi-h">{x.construi}</h4>
+              <ul class="construi">
+                {p.construi.map((c) => <li>{c}</li>)}
+              </ul>
+            </Fragment>
+          )}
+          <ul class="stack">
+            {p.stack.map((s) => <li class="mono">{s}</li>)}
+          </ul>
+          {peopleGroups(p.people, lang).length > 0 && <p class="gente"><People people={p.people} lang={lang} /></p>}
+          {p.challenge && <p class="reto" data-challenge><strong>{x.reto}</strong> {p.challenge}</p>}
+        </div>
+      </details>
     ))}
   </div>
 </section>

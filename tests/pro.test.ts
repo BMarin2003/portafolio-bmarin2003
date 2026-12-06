@@ -29,61 +29,101 @@ beforeAll(async () => {
 });
 
 describe('/ · proyectos', () => {
-  const orden = proyectos; // en el orden de los datos
-  const articles = () => [...index.querySelectorAll('#proyectos article')];
-  it('lleva la entradilla de la sección', () => {
-    expect(text(index.querySelector('#proyectos > p.seccion-lede'))).toBe('Cinco proyectos desde febrero de 2026: rol, stack, equipo y reto de cada uno.');
+  const sec = () => index.querySelector('#proyectos')!;
+  const destacados = () => [...index.querySelectorAll('#proyectos article.destacado')];
+  const filas = () => [...index.querySelectorAll('#proyectos details.fila')];
+  const dest = proyectos.filter((p) => p.destacado);
+  const otros = proyectos.filter((p) => !p.destacado);
+  const frase = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
+
+  it('se llama Experiencia y lleva su bajada', () => {
+    const h2 = sec().querySelector('h2');
+    expect(text(h2)).toBe('Experiencia');
+    expect(sec().getAttribute('aria-labelledby')).toBe(h2?.id);
+    expect(text(index.querySelector('#proyectos > p.seccion-lede'))).toBe('Siete proyectos: cinco en CorAll D&R y dos de cursos de la UPAO. Primero, los dos en los que más diseñé, decidí la arquitectura y definí los flujos.');
   });
-  it('un article por proyecto, en el orden de los datos', () => {
-    const names = [...index.querySelectorAll('#proyectos .recorrido article.hito h3')].map(text);
-    expect(names).toEqual(orden.map((p) => p.name));
-    expect(names[0]).toBe('MaqinPro');
-    expect(names.at(-1)).toBe('Reconocimiento facial');
+  it('dos destacados, MaqinPro y Corall-ERP, en ese orden', () => {
+    expect(destacados().map((a) => text(a.querySelector('h3')))).toEqual(['MaqinPro', 'Corall-ERP']);
+    expect(dest.map((p) => p.name)).toEqual(['MaqinPro', 'Corall-ERP']);
   });
-  it('cada proyecto lleva el sprite de su oficio', () => {
-    orden.forEach((p, i) => {
-      const spr = articles()[i].querySelector('.spr');
-      expect(spr?.getAttribute('style'), p.name).toContain(`url(/sprites/${p.sprite}.png)`);
-    });
-  });
-  it('cada proyecto muestra período, rol, resumen y tecnologías', () => {
-    orden.forEach((p, i) => {
-      const a = articles()[i];
-      const t = text(a) ?? '';
-      expect(text(a.querySelector('.periodo')), p.name).toBe(periodo(p.desde, p.hasta, 'es'));
-      expect(a.querySelector('.commits'), p.name).toBeNull();
+  it('cada destacado: rol, resumen, lo que construí, stack, reto, cartel, edificio y logo', () => {
+    dest.forEach((p, i) => {
+      const a = destacados()[i];
+      expect(text(a.querySelector('.rol')), p.name).toBe(p.rol);
       expect(text(a.querySelector('.resumen')), p.name).toBe(p.resumen);
-      expect(t).toContain(p.rol);
-      expect([...a.querySelectorAll('.stack li')].map(text)).toEqual(p.stack);
+      expect(text(a.querySelector('.construi-h')), p.name).toBe('Lo que construí');
+      expect([...a.querySelectorAll('ul.construi li')].map(text), p.name).toEqual(p.construi);
+      expect([...a.querySelectorAll('.stack li')].map(text), p.name).toEqual(p.stack);
+      expect(text(a.querySelector('[data-challenge]')), p.name).toBe(`El reto: ${p.challenge}`);
+      const cartel = a.querySelector('dl.cartel');
+      expect([...(cartel?.querySelectorAll('dt') ?? [])].map(text), p.name).toEqual(['Cliente', 'Origen', 'Período', 'Rol', 'Equipo']);
+      expect([...(cartel?.querySelectorAll('dd') ?? [])].map(text), p.name).toEqual([
+        p.cliente,
+        p.origen.nombre,
+        periodo(p.desde, p.hasta, 'es'),
+        frase(p.rol),
+        p.people.companeros.map((c) => c.name).join(' · '),
+      ]);
+      expect(a.querySelectorAll('.edificio .piso').length, p.name).toBe(p.construi.length);
+      const img = a.querySelector('img');
+      expect(img, p.name).not.toBeNull();
+      expect(img?.getAttribute('alt'), p.name).toBe('');
+      expect(a.querySelector('.escena')?.getAttribute('data-escena'), p.name).toBe(p.name);
     });
+    expect(text(destacados()[0].querySelector('dl.cartel dd:nth-of-type(4)'))).toBe('Desarrollador único');
   });
-  it('el detalle está en un details: texto, personas y reto', () => {
-    orden.forEach((p, i) => {
-      const d = articles()[i].querySelector('details');
-      expect(text(d?.querySelector(':scope > summary')), p.name).toBe('qué hice y con quién');
-      const t = text(d) ?? '';
-      expect(t).toContain(p.did);
-      if (peopleGroups(p.people).length > 0) expect(t).toMatch(/Equipo: /);
-      expect(t).not.toMatch(/estimad/);
-      if (p.challenge) expect(d?.querySelector('[data-challenge]')).not.toBeNull();
+  it('MaqinPro muestra sus 4 hitos', () => {
+    const hitos = [...destacados()[0].querySelectorAll('.hitos li')].map(text);
+    expect(hitos).toEqual(['636 PR integrados', '42 releases a producción', '2 349 pruebas automáticas', '51 requisitos del TDR cubiertos']);
+    expect(destacados()[1].querySelector('.hitos')).toBeNull();
+  });
+  it('Otros proyectos: un h3 y una fila por proyecto, en orden', () => {
+    const h3 = sec().querySelector('h3.otros');
+    expect(text(h3)).toBe('Otros proyectos');
+    expect(text(h3?.nextElementSibling)).toBe('Encargos más acotados en CorAll D&R y proyectos de cursos de la UPAO.');
+    expect(filas().map((f) => text(f.querySelector(':scope > summary .fila-nombre')))).toEqual(['Comphill', 'Totem Multimedia', 'CCAE', 'Control de asistencia IoT', 'Reconocimiento facial']);
+    expect(otros.map((p) => p.name)).toEqual(filas().map((f) => text(f.querySelector('.fila-nombre'))));
+  });
+  it('cada fila: origen y nombre en el summary; lo demás adentro', () => {
+    otros.forEach((p, i) => {
+      const f = filas()[i];
+      const s = f.querySelector(':scope > summary');
+      const origen = s?.querySelector('.origen');
+      expect(text(origen), p.name).toBe(p.origen.nombre);
+      expect(origen?.classList.contains('upao'), p.name).toBe(p.origen.tipo === 'curso');
+      expect(text(s?.querySelector('.resumen')), p.name).toBe(p.resumen);
+      expect(s?.querySelectorAll('.edificio .piso').length, p.name).toBe(p.construi.length || 2);
+      const dentro = f.querySelector('.abierto');
+      expect([...(dentro?.querySelectorAll('ul.construi li') ?? [])].map(text), p.name).toEqual(p.construi);
+      expect(Boolean(dentro?.querySelector('.construi-h')), p.name).toBe(p.construi.length > 0);
+      expect([...(dentro?.querySelectorAll('.stack li') ?? [])].map(text), p.name).toEqual(p.stack);
+      if (peopleGroups(p.people).length > 0) expect(text(dentro), p.name).toContain('Equipo: ');
+      else expect(dentro?.querySelector('.people'), p.name).toBeNull();
+      const reto = dentro?.querySelector('[data-challenge]');
+      if (p.challenge) expect(text(reto), p.name).toBe(`El reto: ${p.challenge}`);
+      else expect(reto, p.name).toBeNull();
     });
+    expect(filas().filter((f) => f.querySelector('.origen.upao')).length).toBe(2);
   });
-  it('muestra "El reto" solo en los proyectos que lo tienen', () => {
-    orden.forEach((p, i) => {
-      const reto = articles()[i].querySelector('[data-challenge]');
-      if (p.challenge) expect(text(reto)).toBe(`El reto: ${p.challenge}`);
-      else expect(reto).toBeNull();
-    });
-    expect(proyectos.find((p) => p.name === 'MaqinPro')?.challenge).toContain('En proceso en el taller');
+  it('el edificio de Totem sale punteado', () => {
+    const totem = filas()[otros.findIndex((p) => p.name === 'Totem Multimedia')];
+    expect(totem.querySelector('.edificio')?.classList.contains('sin-dato')).toBe(true);
+    expect(index.querySelectorAll('#proyectos .edificio.sin-dato').length).toBe(1);
   });
-  it('línea y monigotes decorativos', () => {
-    const r = index.querySelector('#proyectos .recorrido');
-    expect(r?.querySelector('.linea')?.getAttribute('aria-hidden')).toBe('true');
-    expect(r?.querySelector('.caminante')?.getAttribute('aria-hidden')).toBe('true');
-    expect(r?.querySelector('.caminante .spr')?.getAttribute('style')).toContain('url(/sprites/bryan.png)');
-    const puntos = [...(r?.querySelectorAll('.hito .punto') ?? [])];
-    expect(puntos.length).toBe(proyectos.length);
-    for (const n of puntos) expect(n.getAttribute('aria-hidden')).toBe('true');
+  it('edificios, escenas y grúa son decorativos y no se enfocan', () => {
+    const deco = [...index.querySelectorAll('#proyectos .edificio, #proyectos .escena, #proyectos .grua')];
+    expect(deco.length).toBeGreaterThanOrEqual(proyectos.length + dest.length);
+    for (const d of deco) {
+      expect(d.getAttribute('aria-hidden')).toBe('true');
+      expect(d.querySelector('a, button, input, [tabindex]')).toBeNull();
+    }
+  });
+  it('sin restos de la línea de tiempo', () => {
+    expect(text(sec())).not.toMatch(/commits/i);
+    expect(sec().querySelector('.caminante, .linea, .recorrido, .hito')).toBeNull();
+  });
+  it('el nav enlaza la sección como «experiencia»', () => {
+    expect(text(index.querySelector('header a[href="#proyectos"]'))).toBe('experiencia');
   });
 });
 

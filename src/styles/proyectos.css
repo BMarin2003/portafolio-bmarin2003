@@ -1,58 +1,85 @@
-/* Proyectos de / como recorrido. Por qué y cómo: docs/superpowers/specs/2026-11-24-proyectos-recorrido-design.md */
+/* Experiencia: dos destacados y «Otros proyectos». Por qué y cómo: docs/superpowers/specs/2026-12-05-experiencia-design.md
+   Los colores de cada app llegan desde `marca` como --marca, --acento y --acento-texto. Contraste medido en tests/contraste.test.ts. */
 
-.recorrido { position: relative; display: flex; flex-direction: column; gap: 40px; padding-top: 56px; }
-.linea { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: repeating-linear-gradient(180deg, var(--line-2) 0 12px, transparent 12px 20px); }
-.caminante { position: absolute; z-index: 1; left: 50%; top: 0; margin-left: -16px; line-height: 0; }
+#proyectos {
+  --sobre-marca: #f2f2f2; /* texto sobre el color de cada app */
+  --upao-texto: #9cc6e0;
+  --upao-borde: #3f6e8a;
+}
 
-/* un proyecto: tarjeta a un lado de la línea, el nodo en el centro; alternan */
-.hito { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 168px minmax(0, 1fr); align-items: start; }
-.hito .tarjeta { grid-row: 1; grid-column: 1; }
-.hito:nth-of-type(even) .tarjeta { grid-column: 3; }
-.nodo { grid-row: 1; grid-column: 2; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 4px 6px; background: var(--bg); }
-.punto { width: 14px; height: 14px; background: var(--accent); }
-.cuando { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-.periodo { font-size: 13px; color: var(--text); white-space: nowrap; }
-.nodo .spr { margin-top: 6px; }
-
-.tarjeta { padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; transition: border-color 0.15s; }
-.tarjeta:is(:hover, :focus-within) { border-color: var(--accent); }
-.tarjeta h3 { margin: 0; font-size: 26px; font-weight: 700; }
-.resumen { margin: 0; font-size: 17px; line-height: 1.55; color: var(--text); max-width: 56ch; }
+/* comunes a destacados y filas */
 .stack { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
 .stack li { padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 12px; color: var(--text-2); }
+.construi-h { margin: 0 0 8px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.construi { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.construi li { display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--text); }
+.construi li::before { content: ""; flex: none; width: 12px; height: 9px; margin-top: 6px; background: var(--acento, var(--line-2)); border: 2px solid var(--line-2); }
+.reto { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.reto strong { color: var(--text); font-weight: 500; }
 
-.tarjeta summary { cursor: pointer; list-style: none; min-height: 32px; display: flex; align-items: center; font-size: 13px; color: var(--accent); }
-.tarjeta summary::-webkit-details-marker { display: none; }
-.tarjeta summary::after { content: "\00a0+"; content: "\00a0+" / ""; }
-.tarjeta details[open] summary::after { content: "\00a0−"; content: "\00a0−" / ""; }
-.tarjeta summary:hover { color: var(--accent-hover); }
-.tarjeta summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.detalle { padding-top: 8px; }
-.detalle p { margin: 0 0 10px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
-.detalle p:last-child { margin-bottom: 0; }
-.detalle strong { color: var(--text); font-weight: 500; }
+/* un piso por módulo; el techo arriba */
+.edificio { display: flex; flex-direction: column-reverse; align-items: center; flex: none; }
+.piso { width: var(--w); height: 22px; margin-top: 2px; display: flex; gap: 7px; justify-content: center; align-items: center; background: var(--line); border: 2px solid var(--line-2); }
+.piso i { width: 11px; height: 9px; background: var(--luz, var(--accent)); }
+.techo { width: calc(var(--w) + 14px); height: 12px; background: var(--line-2); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.edificio.grande { --w: 96px; }
+.edificio.chico { --w: 64px; }
+.edificio.chico .piso { height: 16px; }
+.edificio.chico .piso i { width: 8px; height: 6px; background: #1b212b; }
+.fila[open] .edificio.chico .piso i { background: var(--luz, var(--accent)); }
+.edificio.sin-dato .piso { border-style: dashed; background: transparent; }
+.edificio.sin-dato .piso i { background: #1b212b; }
 
-/* en angosto, una columna: la línea a la izquierda y el período sobre la tarjeta */
-@media (max-width: 860px) {
-  .recorrido { gap: 32px; }
-  .linea, .caminante { left: 28px; }
-  .hito { grid-template-columns: 56px minmax(0, 1fr); row-gap: 8px; }
-  .hito .tarjeta, .hito:nth-of-type(even) .tarjeta { grid-row: 2; grid-column: 2; }
-  .nodo { grid-row: 1; grid-column: 2; justify-self: stretch; flex-direction: row; justify-content: space-between; padding: 0; background: none; }
-  .punto { position: absolute; left: 21px; top: 13px; }
-  .cuando { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; text-align: left; }
-  .nodo .spr { margin-top: 0; }
+/* el cartel de obra */
+.cartel-obra { position: relative; flex: 1 1 220px; min-width: 0; padding-bottom: 30px; }
+.cartel { margin: 0; padding: 12px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; background: var(--marca, var(--panel)); border: 4px solid var(--text); border-radius: 3px; font-family: var(--mono); font-size: 12px; line-height: 1.35; }
+.cartel dt { margin: 0; color: var(--acento-texto, var(--accent)); }
+.cartel dd { margin: 0; color: var(--sobre-marca); overflow-wrap: anywhere; }
+.pata { position: absolute; bottom: 0; left: 34px; width: 8px; height: 30px; background: #6b5844; }
+.pata + .pata { left: auto; right: 34px; }
+
+/* destacados: franja con el color y el logo de la app, cuerpo en dos columnas */
+.destacado { margin-bottom: 28px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+.franja { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 16px 22px; background: var(--marca); border-bottom: 4px solid var(--acento); }
+.franja .logo { height: 34px; width: auto; }
+.franja .meta { margin-left: auto; font-size: 12px; color: var(--sobre-marca); }
+.cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 22px; }
+.cuerpo h3 { margin: 4px 0 8px; font-size: 30px; font-weight: 800; }
+.rol { font-size: 12px; color: var(--acento-texto); }
+.destacado .resumen { margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: var(--text-2); max-width: 60ch; }
+.hitos { margin: 0 0 18px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.hitos li { padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 6px; font-size: 12px; color: var(--text); }
+.hitos .cifra { color: var(--acento-texto); }
+.lado { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+/* la escena se llena en la Task 3; ya ocupa su alto para que nada salte */
+.escena { position: relative; height: 210px; overflow: hidden; background: #1b212b; border: 3px solid var(--line-2); border-radius: 6px; }
+.cartel-y-obra { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+.cartel-y-obra .edificio { margin-left: auto; margin-right: auto; }
+.destacado .reto { padding-top: 16px; border-top: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  .cuerpo { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .destacado .reto { grid-column: 1 / -1; }
 }
 
-/* movimiento ligado al scroll; sin soporte o con movimiento reducido, todo queda visible y quieto.
-   Solo longhands: el minificador mete animation-timeline en el shorthand `animation` y Chrome lo descarta entero */
-@keyframes hito-entra { from { opacity: 0; transform: translateY(24px); } }
-@keyframes caminante-baja { from { top: 0; } to { top: calc(100% - 48px); } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .recorrido { view-timeline: --recorrido block; }
-    .hito { animation-name: hito-entra; animation-timing-function: steps(6); animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% entry 200px; }
-    .caminante { animation-name: caminante-baja; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --recorrido; animation-range: contain 0% contain 100%; }
-    .caminante .spr { animation: spr-play var(--d) steps(var(--n)) infinite; }
-  }
-}
+/* otros proyectos: lista compacta de <details> */
+.otros { margin: 44px 0 6px; font-size: 24px; font-weight: 800; }
+.otros-lede { margin: 0 0 14px; font-size: 15px; color: var(--text-2); }
+.fila { border-top: 1px solid var(--line); }
+.fila:last-child { border-bottom: 1px solid var(--line); }
+.fila summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; padding: 18px 8px; border-radius: 10px; }
+.fila summary::-webkit-details-marker { display: none; }
+.fila summary:hover { background: var(--panel); }
+.fila summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fila-texto { display: block; min-width: 0; }
+.fila-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.origen { padding: 2px 8px; border: 1px solid var(--line-2); border-radius: 5px; font-size: 11px; color: var(--text-2); }
+.origen.upao { border-color: var(--upao-borde); color: var(--upao-texto); }
+.fila .cuando { font-size: 11px; color: var(--muted); }
+.fila-nombre { display: block; margin: 8px 0 4px; font-size: 21px; font-weight: 700; color: var(--text); }
+.fila-nombre::after { margin-left: 8px; content: "+"; content: "+" / ""; font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--accent); }
+.fila[open] .fila-nombre::after { content: "−"; content: "−" / ""; }
+.fila-nombre .logo-chico { height: 18px; width: auto; margin-right: 8px; vertical-align: -2px; }
+.fila .resumen { display: block; font-size: 15px; line-height: 1.5; color: var(--text-2); max-width: 760px; }
+.abierto { display: grid; gap: 14px; padding: 4px 8px 24px; }
+.abierto .construi { margin: 0; }
+.gente { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }

@@ -1,0 +1,12 @@
+---
+// Un piso por módulo de «lo que construí». Sin dato (0 pisos), dos pisos punteados.
+// Es un span, no un div, porque el edificio chico va dentro del <summary> de cada fila.
+interface Props { pisos: number; tamano: 'grande' | 'chico'; luz?: string }
+const { pisos, tamano, luz } = Astro.props;
+const sinDato = pisos === 0;
+const n = sinDato ? 2 : pisos;
+---
+<span class:list={['edificio', tamano, sinDato && 'sin-dato']} aria-hidden="true" style={luz && `--luz:${luz}`}>
+  {Array.from({ length: n }, (_, i) => <span class="piso" style={`--i:${i}`}><i></i><i></i><i></i></span>)}
+  <span class="techo" style={`--i:${n}`}></span>
+</span>
