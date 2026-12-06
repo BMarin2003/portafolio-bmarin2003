@@ -39,6 +39,7 @@
 .cartel { margin: 0; padding: 12px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; background: var(--marca, var(--panel)); border: 4px solid var(--text); border-radius: 3px; font-family: var(--mono); font-size: 12px; line-height: 1.35; }
 .cartel dt { margin: 0; color: var(--acento-texto, var(--accent)); }
 .cartel dd { margin: 0; color: var(--sobre-marca); overflow-wrap: anywhere; }
+.cartel a { color: inherit; text-decoration: underline; }
 .pata { position: absolute; bottom: 0; left: 34px; width: 8px; height: 30px; background: #6b5844; }
 .pata + .pata { left: auto; right: 34px; }
 
