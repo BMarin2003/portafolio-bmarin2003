@@ -4,11 +4,11 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import Index from '../src/pages/index.astro';
 import IndexEn from '../src/pages/en/index.astro';
 import CasaEn from '../src/pages/en/casa.astro';
-import { corall, oficios, screens } from '../src/data/site';
-import { corallEn, esteSitioEn, oficiosEn, screensEn } from '../src/data/site.en';
+import { oficios, proyectos, screens } from '../src/data/site';
+import { esteSitioEn, proyectosEn, oficiosEn, screensEn } from '../src/data/site.en';
 import { href, otraRuta } from '../src/i18n';
 import { groupSeparator, opening, peopleGroups, separator } from '../src/lib/text';
-import { cronologico, periodo } from '../src/lib/periodo';
+import { periodo } from '../src/lib/periodo';
 import { proyectosDe } from '../src/lib/uso';
 import { findPlaceholders } from '../scripts/check-placeholders.mjs';
 
@@ -48,11 +48,20 @@ describe('rutas', () => {
 
 describe('datos en inglés', () => {
   it('cambian solo los textos: mismas personas, sprites, etiquetas y enlaces', () => {
-    corall.forEach((p, i) => {
-      expect(corallEn[i]).toMatchObject({ name: p.name, sprite: p.sprite, people: p.people });
-      expect(corallEn[i].did).not.toBe(p.did);
-      expect(Boolean(corallEn[i].challenge)).toBe(Boolean(p.challenge));
+    expect(proyectosEn.map((p) => p.name)).toEqual(proyectos.map((p) => p.name));
+    proyectos.forEach((p, i) => {
+      const en = proyectosEn[i];
+      expect(en).toMatchObject({ name: p.name, sprite: p.sprite, people: p.people, stack: p.stack, desde: p.desde });
+      expect(en.marca).toBe(p.marca);
+      expect(en.hasta).toBe(p.hasta);
+      expect(en.did).not.toBe(p.did);
+      expect(en.rol).not.toBe(p.rol);
+      expect(en.construi.length).toBe(p.construi.length);
+      expect(Boolean(en.challenge)).toBe(Boolean(p.challenge));
     });
+    expect(proyectosEn[0].hitos?.map((h) => h.cifra)).toEqual(['636', '42', '2,349', '51']);
+    expect(proyectosEn[5].origen.nombre).toBe('UPAO · Internet of Things');
+    expect(proyectosEn[6].origen.nombre).toBe('UPAO · Computer Perception');
     oficios.forEach((o, i) => {
       expect(oficiosEn[i].sprite).toBe(o.sprite);
       expect(oficiosEn[i].area).not.toBe(o.area);
@@ -84,17 +93,16 @@ describe('/en/', () => {
     expect(text(en.querySelector('h1'))).toBe('I build web systems end to end.');
     expect(text(en.querySelector('#proyectos > p.seccion-lede'))).toBe('Five projects since February 2026: role, stack, team and challenge for each.');
     const articles = [...en.querySelectorAll('#proyectos article')];
-    const orden = cronologico(corallEn).reverse();
+    const orden = proyectosEn;
     expect(articles.map((a) => text(a.querySelector('h3')))).toEqual(orden.map((p) => p.name));
     orden.forEach((p, i) => {
       const d = articles[i].querySelector('details');
       expect(text(d?.querySelector(':scope > summary'))).toBe('what I did and with whom');
       expect(text(articles[i].querySelector('.periodo'))).toBe(periodo(p.desde, p.hasta, 'en'));
-      expect(text(articles[i].querySelector('.commits'))).toBe(`${p.commits} of my commits`);
       expect(text(articles[i].querySelector('.resumen'))).toBe(p.resumen);
       expect([...articles[i].querySelectorAll('.stack li')].map(text)).toEqual(p.stack);
       expect(text(d)).toContain(p.did);
-      expect(text(d)).toContain('Team: ');
+      if (peopleGroups(p.people, 'en').length > 0) expect(text(d)).toContain('Team: ');
       expect(text(d)).not.toContain('esteemed');
       if (p.challenge) expect(text(d?.querySelector('[data-challenge]'))).toBe(`The challenge: ${p.challenge}`);
     });
@@ -158,7 +166,7 @@ describe('/en/ · areas', () => {
       const lis = [...paneles()[i].querySelectorAll('li')];
       expect(lis.map((li) => text(li.querySelector('.herr')))).toEqual(o.tags);
       o.tags.forEach((tag, j) => {
-        const usados = proyectosDe(tag, [...corallEn, esteSitioEn]);
+        const usados = proyectosDe(tag, [...proyectosEn, esteSitioEn]);
         const n = lis[j].querySelector('.n');
         if (usados.length === 0) return expect(n, tag).toBeNull();
         expect(text(n), tag).toBe(String(usados.length));
@@ -167,7 +175,7 @@ describe('/en/ · areas', () => {
     });
   });
   it('Used on, everyday tools and the credential', () => {
-    expect(text(paneles()[1])).toContain('Used on: Totem Multimedia, Corall-ERP, MaqinPro, Comphill. The number: how many projects (CorAll and this site) I used it on.');
+    expect(text(paneles()[1])).toContain('Used on: Reconocimiento facial, Totem Multimedia, Corall-ERP, MaqinPro, Comphill. The number: how many projects (in Experience and this site) I used it on.');
     expect(text(paneles()[3])).toContain('Used on: This site.');
     expect(text(paneles()[5])).toContain('Everyday tools; not part of the stack of the projects listed.');
     expect(text(paneles()[0])).toContain(oficiosEn[0].cert);
@@ -188,11 +196,12 @@ describe('/en/casa', () => {
 });
 
 describe('datos del recorrido en inglés', () => {
-  it('conserva período, commits y stack; el resumen se traduce', () => {
-    corallEn.forEach((p, i) => {
-      const o = corall[i];
-      expect({ desde: p.desde, hasta: p.hasta, commits: p.commits, stack: p.stack }).toEqual({ desde: o.desde, hasta: o.hasta, commits: o.commits, stack: o.stack });
+  it('conserva período y stack; el resumen se traduce', () => {
+    proyectosEn.forEach((p, i) => {
+      const o = proyectos[i];
+      expect({ desde: p.desde, hasta: p.hasta, stack: p.stack }).toEqual({ desde: o.desde, hasta: o.hasta, stack: o.stack });
       expect(p.resumen).not.toBe(o.resumen);
+      expect(p).not.toHaveProperty('commits');
     });
   });
 });

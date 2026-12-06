@@ -3,8 +3,9 @@ import { Window } from 'happy-dom';
 import { beforeAll, describe, expect, it } from 'vitest';
 import Index from '../src/pages/index.astro';
 import Casa from '../src/pages/casa.astro';
-import { comoTrabajo, corall, esteSitio, oficios } from '../src/data/site';
-import { cronologico, periodo } from '../src/lib/periodo';
+import { comoTrabajo, esteSitio, oficios, proyectos } from '../src/data/site';
+import { peopleGroups } from '../src/lib/text';
+import { periodo } from '../src/lib/periodo';
 import { proyectosDe } from '../src/lib/uso';
 
 const parse = (html: string) => {
@@ -28,16 +29,16 @@ beforeAll(async () => {
 });
 
 describe('/ · proyectos', () => {
-  const orden = cronologico(corall).reverse();
+  const orden = proyectos; // en el orden de los datos
   const articles = () => [...index.querySelectorAll('#proyectos article')];
   it('lleva la entradilla de la sección', () => {
     expect(text(index.querySelector('#proyectos > p.seccion-lede'))).toBe('Cinco proyectos desde febrero de 2026: rol, stack, equipo y reto de cada uno.');
   });
-  it('un article por proyecto, el más reciente primero', () => {
+  it('un article por proyecto, en el orden de los datos', () => {
     const names = [...index.querySelectorAll('#proyectos .recorrido article.hito h3')].map(text);
     expect(names).toEqual(orden.map((p) => p.name));
-    expect(names[0]).toBe('Comphill');
-    expect(names.at(-1)).toBe('Totem Multimedia');
+    expect(names[0]).toBe('MaqinPro');
+    expect(names.at(-1)).toBe('Reconocimiento facial');
   });
   it('cada proyecto lleva el sprite de su oficio', () => {
     orden.forEach((p, i) => {
@@ -45,14 +46,14 @@ describe('/ · proyectos', () => {
       expect(spr?.getAttribute('style'), p.name).toContain(`url(/sprites/${p.sprite}.png)`);
     });
   });
-  it('cada proyecto muestra período, commits, resumen y tecnologías', () => {
+  it('cada proyecto muestra período, rol, resumen y tecnologías', () => {
     orden.forEach((p, i) => {
       const a = articles()[i];
       const t = text(a) ?? '';
       expect(text(a.querySelector('.periodo')), p.name).toBe(periodo(p.desde, p.hasta, 'es'));
-      expect(text(a.querySelector('.commits')), p.name).toBe(`${p.commits} commits míos`);
+      expect(a.querySelector('.commits'), p.name).toBeNull();
       expect(text(a.querySelector('.resumen')), p.name).toBe(p.resumen);
-      expect(t).toContain(p.area);
+      expect(t).toContain(p.rol);
       expect([...a.querySelectorAll('.stack li')].map(text)).toEqual(p.stack);
     });
   });
@@ -62,7 +63,7 @@ describe('/ · proyectos', () => {
       expect(text(d?.querySelector(':scope > summary')), p.name).toBe('qué hice y con quién');
       const t = text(d) ?? '';
       expect(t).toContain(p.did);
-      expect(t).toMatch(/Equipo: /);
+      if (peopleGroups(p.people).length > 0) expect(t).toMatch(/Equipo: /);
       expect(t).not.toMatch(/estimad/);
       if (p.challenge) expect(d?.querySelector('[data-challenge]')).not.toBeNull();
     });
@@ -73,7 +74,7 @@ describe('/ · proyectos', () => {
       if (p.challenge) expect(text(reto)).toBe(`El reto: ${p.challenge}`);
       else expect(reto).toBeNull();
     });
-    expect(corall.find((p) => p.name === 'MaqinPro')?.challenge).toContain('En proceso en el taller');
+    expect(proyectos.find((p) => p.name === 'MaqinPro')?.challenge).toContain('En proceso en el taller');
   });
   it('línea y monigotes decorativos', () => {
     const r = index.querySelector('#proyectos .recorrido');
@@ -81,7 +82,7 @@ describe('/ · proyectos', () => {
     expect(r?.querySelector('.caminante')?.getAttribute('aria-hidden')).toBe('true');
     expect(r?.querySelector('.caminante .spr')?.getAttribute('style')).toContain('url(/sprites/bryan.png)');
     const puntos = [...(r?.querySelectorAll('.hito .punto') ?? [])];
-    expect(puntos.length).toBe(corall.length);
+    expect(puntos.length).toBe(proyectos.length);
     for (const n of puntos) expect(n.getAttribute('aria-hidden')).toBe('true');
   });
 });
@@ -110,7 +111,7 @@ describe('/ · áreas', () => {
       const lis = [...paneles()[i].querySelectorAll('li')];
       expect(lis.map((li) => text(li.querySelector('.herr')))).toEqual(o.tags);
       o.tags.forEach((tag, j) => {
-        const usados = proyectosDe(tag, [...corall, esteSitio]);
+        const usados = proyectosDe(tag, [...proyectos, esteSitio]);
         const n = lis[j].querySelector('.n');
         if (usados.length === 0) return expect(n, tag).toBeNull();
         expect(text(n), tag).toBe(String(usados.length));
@@ -121,7 +122,7 @@ describe('/ · áreas', () => {
     expect(text(paneles()[1].querySelector('li .n'))).toBe('4');
   });
   it('En proyectos', () => {
-    expect(text(paneles()[1])).toContain('En proyectos: Totem Multimedia, Corall-ERP, MaqinPro, Comphill. El número: en cuántos proyectos (de CorAll y este sitio) la usé.');
+    expect(text(paneles()[1])).toContain('En proyectos: Reconocimiento facial, Totem Multimedia, Corall-ERP, MaqinPro, Comphill. El número: en cuántos proyectos (de Experiencia y este sitio) la usé.');
     expect(text(paneles()[3])).toContain('En proyectos: Este sitio.');
     expect(text(paneles()[4])).toContain('En proyectos: MaqinPro, Este sitio.');
     expect(text(paneles()[5])).toContain('Herramientas de uso diario; no forman parte del stack de los proyectos listados.');

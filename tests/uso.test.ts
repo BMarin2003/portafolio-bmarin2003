@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { corall, esteSitio } from '../src/data/site';
+import { esteSitio, proyectos as corall } from '../src/data/site';
 import { proyectosDe, proyectosDelArea } from '../src/lib/uso';
 
 describe('proyectosDe', () => {

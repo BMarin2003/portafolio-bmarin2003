@@ -12,7 +12,6 @@
 .punto { width: 14px; height: 14px; background: var(--accent); }
 .cuando { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .periodo { font-size: 13px; color: var(--text); white-space: nowrap; }
-.commits { font-size: 11px; color: var(--muted); }
 .nodo .spr { margin-top: 6px; }
 
 .tarjeta { padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; transition: border-color 0.15s; }

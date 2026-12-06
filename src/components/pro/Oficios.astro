@@ -7,8 +7,8 @@ import '../../styles/areas.css';
 interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
 const x = t[lang].pro;
-const { oficios, corall, esteSitio } = contenido(lang);
-const fuentes = [...corall, esteSitio];
+const { oficios, proyectos, esteSitio } = contenido(lang);
+const fuentes = [...proyectos, esteSitio];
 const areas = oficios.map((o) => ({
   ...o,
   herramientas: o.tags.map((tag) => ({ tag, usados: proyectosDe(tag, fuentes) })),

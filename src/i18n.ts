@@ -1,5 +1,5 @@
-import { comoTrabajo, corall, esteSitio, games, oficios, screens } from './data/site';
-import { comoTrabajoEn, corallEn, esteSitioEn, oficiosEn, screensEn } from './data/site.en';
+import { comoTrabajo, esteSitio, games, oficios, proyectos, screens } from './data/site';
+import { comoTrabajoEn, esteSitioEn, oficiosEn, proyectosEn, screensEn } from './data/site.en';
 import type { Lang } from './lib/casa/textos';
 
 export type { Lang };
@@ -15,8 +15,8 @@ export const otraRuta = (pathname: string): { lang: Lang; path: string } =>
 
 export const contenido = (lang: Lang) =>
   lang === 'en'
-    ? { corall: corallEn, esteSitio: esteSitioEn, oficios: oficiosEn, comoTrabajo: comoTrabajoEn, screens: screensEn, games }
-    : { corall, esteSitio, oficios, comoTrabajo, screens, games };
+    ? { proyectos: proyectosEn, esteSitio: esteSitioEn, oficios: oficiosEn, comoTrabajo: comoTrabajoEn, screens: screensEn, games }
+    : { proyectos, esteSitio, oficios, comoTrabajo, screens, games };
 
 export const t = {
   es: {
@@ -40,7 +40,6 @@ export const t = {
       reto: 'El reto:',
       proyectosLede: 'Cinco proyectos desde febrero de 2026: rol, stack, equipo y reto de cada uno.',
       detalle: 'qué hice y con quién',
-      commits: 'commits míos',
       oficiosKicker: '02 · STACK',
       oficiosH2: 'Herramientas por área',
       oficiosLede: 'Herramientas que he usado en trabajo real, agrupadas por área.',
@@ -63,7 +62,7 @@ export const t = {
       puertaCta: 'entrar a la casa →',
       areas: {
         enLaObra: 'En proyectos:',
-        numero: 'El número: en cuántos proyectos (de CorAll y este sitio) la usé.',
+        numero: 'El número: en cuántos proyectos (de Experiencia y este sitio) la usé.',
         sinProyectos: 'Herramientas de uso diario; no forman parte del stack de los proyectos listados.',
       },
     },
@@ -103,7 +102,6 @@ export const t = {
       reto: 'The challenge:',
       proyectosLede: 'Five projects since February 2026: role, stack, team and challenge for each.',
       detalle: 'what I did and with whom',
-      commits: 'of my commits',
       oficiosKicker: '02 · STACK',
       oficiosH2: 'Tools by area',
       oficiosLede: 'Tools I have used in real work, grouped by area.',
@@ -126,7 +124,7 @@ export const t = {
       puertaCta: 'enter the house →',
       areas: {
         enLaObra: 'Used on:',
-        numero: 'The number: how many projects (CorAll and this site) I used it on.',
+        numero: 'The number: how many projects (in Experience and this site) I used it on.',
         sinProyectos: 'Everyday tools; not part of the stack of the projects listed.',
       },
     },
