@@ -1,5 +1,5 @@
-import { comoTrabajo, corall, esteSitio, games, oficios, screens } from './data/site';
-import { comoTrabajoEn, corallEn, esteSitioEn, oficiosEn, screensEn } from './data/site.en';
+import { comoTrabajo, esteSitio, games, oficios, proyectos, screens } from './data/site';
+import { comoTrabajoEn, esteSitioEn, oficiosEn, proyectosEn, screensEn } from './data/site.en';
 import type { Lang } from './lib/casa/textos';
 
 export type { Lang };
@@ -15,8 +15,8 @@ export const otraRuta = (pathname: string): { lang: Lang; path: string } =>
 
 export const contenido = (lang: Lang) =>
   lang === 'en'
-    ? { corall: corallEn, esteSitio: esteSitioEn, oficios: oficiosEn, comoTrabajo: comoTrabajoEn, screens: screensEn, games }
-    : { corall, esteSitio, oficios, comoTrabajo, screens, games };
+    ? { proyectos: proyectosEn, esteSitio: esteSitioEn, oficios: oficiosEn, comoTrabajo: comoTrabajoEn, screens: screensEn, games }
+    : { proyectos, esteSitio, oficios, comoTrabajo, screens, games };
 
 export const t = {
   es: {
@@ -29,18 +29,26 @@ export const t = {
       title: 'Bryan Marin · ingeniero de sistemas junior, Perú',
       description: 'Ingeniero de sistemas junior en CorAll D&R (Trujillo, Perú). Sistemas web con React, Bun/Elysia y PostgreSQL: un ERP, plataformas de gestión y un portal de clientes.',
       navAria: 'Principal',
-      nav: { proyectos: 'proyectos', oficios: 'stack', ia: 'cómo trabajo', casa: 'la casa →' },
+      nav: { proyectos: 'experiencia', oficios: 'stack', ia: 'cómo trabajo', casa: 'la casa →' },
       heroTag: 'INGENIERO DE SISTEMAS JUNIOR · CORALL D&R · TRUJILLO, PERÚ',
       h1: 'Desarrollo sistemas web de punta a punta.',
       lede: 'Un ERP, plataformas de gestión y un portal de clientes, con React, Bun/Elysia y PostgreSQL.',
       verObra: 'Ver proyectos',
       conocer: 'ver stack',
       proyectosKicker: '01 · EXPERIENCIA',
-      proyectosH2: 'Proyectos en CorAll D&R',
+      proyectosH2: 'Experiencia',
       reto: 'El reto:',
-      proyectosLede: 'Cinco proyectos desde febrero de 2026: rol, stack, equipo y reto de cada uno.',
+      proyectosLede: 'Siete proyectos: cinco en CorAll D&R y dos de cursos de la UPAO. Primero, los dos en los que más diseñé, decidí la arquitectura y definí los flujos.',
       detalle: 'qué hice y con quién',
-      commits: 'commits míos',
+      construi: 'Lo que construí',
+      otrosH3: 'Otros proyectos',
+      otrosLede: 'Encargos más acotados en CorAll D&R y proyectos de cursos de la UPAO.',
+      cartel: { cliente: 'Cliente', origen: 'Origen', periodo: 'Período', rol: 'Rol', equipo: 'Equipo', supervision: 'Supervisión', gerencia: 'Gerencia' },
+      escenas: {
+        maqinpro: { pie: 'del ingreso a la garantía', etapas: ['recepción', 'cotización', 'aprueba (QR)', 'garantía'] },
+        corall: { pie: 'la boleta y el expediente', boleta: 'BOLETA DE PAGO', lineas: ['Sueldo', 'Bonos y comisiones', 'Horas extra', 'AFP: aporte · prima · comisión', 'Renta de 5.ª', 'Neto'] },
+        comphill: { pie: 'pesaje, garita y panel' },
+      },
       oficiosKicker: '02 · STACK',
       oficiosH2: 'Herramientas por área',
       oficiosLede: 'Herramientas que he usado en trabajo real, agrupadas por área.',
@@ -63,7 +71,7 @@ export const t = {
       puertaCta: 'entrar a la casa →',
       areas: {
         enLaObra: 'En proyectos:',
-        numero: 'El número: en cuántos proyectos (de CorAll y este sitio) la usé.',
+        numero: 'El número: en cuántos proyectos (de Experiencia y este sitio) la usé.',
         sinProyectos: 'Herramientas de uso diario; no forman parte del stack de los proyectos listados.',
       },
     },
@@ -92,18 +100,26 @@ export const t = {
       title: 'Bryan Marin · junior systems engineer, Peru',
       description: 'Junior systems engineer at CorAll D&R (Trujillo, Peru). Web systems with React, Bun/Elysia and PostgreSQL: an ERP, management platforms and a customer portal.',
       navAria: 'Main',
-      nav: { proyectos: 'projects', oficios: 'stack', ia: 'how I work', casa: 'the house →' },
+      nav: { proyectos: 'experience', oficios: 'stack', ia: 'how I work', casa: 'the house →' },
       heroTag: 'JUNIOR SYSTEMS ENGINEER · CORALL D&R · TRUJILLO, PERU',
       h1: 'I build web systems end to end.',
       lede: 'An ERP, management platforms and a customer portal, built with React, Bun/Elysia and PostgreSQL.',
       verObra: 'See projects',
       conocer: 'see the stack',
       proyectosKicker: '01 · EXPERIENCE',
-      proyectosH2: 'Projects at CorAll D&R',
+      proyectosH2: 'Experience',
       reto: 'The challenge:',
-      proyectosLede: 'Five projects since February 2026: role, stack, team and challenge for each.',
+      proyectosLede: 'Seven projects: five at CorAll D&R and two from UPAO courses. First, the two where I did the most design work and made the architecture and workflow decisions.',
       detalle: 'what I did and with whom',
-      commits: 'of my commits',
+      construi: 'What I built',
+      otrosH3: 'Other projects',
+      otrosLede: 'Smaller assignments at CorAll D&R and UPAO course projects.',
+      cartel: { cliente: 'Client', origen: 'Origin', periodo: 'Period', rol: 'Role', equipo: 'Team', supervision: 'Supervision', gerencia: 'Management' },
+      escenas: {
+        maqinpro: { pie: 'from intake to warranty', etapas: ['intake', 'quote', 'approves (QR)', 'warranty'] },
+        corall: { pie: 'the payslip and the employee file', boleta: 'PAYSLIP', lineas: ['Salary', 'Bonuses and commissions', 'Overtime', 'Pension (AFP): contribution · premium · fee', '5th-category income tax', 'Net'] },
+        comphill: { pie: 'weighing, gate and dashboard' },
+      },
       oficiosKicker: '02 · STACK',
       oficiosH2: 'Tools by area',
       oficiosLede: 'Tools I have used in real work, grouped by area.',
@@ -126,7 +142,7 @@ export const t = {
       puertaCta: 'enter the house →',
       areas: {
         enLaObra: 'Used on:',
-        numero: 'The number: how many projects (CorAll and this site) I used it on.',
+        numero: 'The number: how many projects (in Experience and this site) I used it on.',
         sinProyectos: 'Everyday tools; not part of the stack of the projects listed.',
       },
     },

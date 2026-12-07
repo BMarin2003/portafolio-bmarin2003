@@ -1,59 +1,238 @@
-/* Proyectos de / como recorrido. Por qué y cómo: docs/superpowers/specs/2026-11-24-proyectos-recorrido-design.md */
+/* Experiencia: dos destacados y «Otros proyectos». Por qué y cómo: docs/superpowers/specs/2026-12-05-experiencia-design.md
+   Los colores de cada app llegan desde `marca` como --marca, --acento y --acento-texto. Contraste medido en tests/contraste.test.ts. */
 
-.recorrido { position: relative; display: flex; flex-direction: column; gap: 40px; padding-top: 56px; }
-.linea { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: repeating-linear-gradient(180deg, var(--line-2) 0 12px, transparent 12px 20px); }
-.caminante { position: absolute; z-index: 1; left: 50%; top: 0; margin-left: -16px; line-height: 0; }
-
-/* un proyecto: tarjeta a un lado de la línea, el nodo en el centro; alternan */
-.hito { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 168px minmax(0, 1fr); align-items: start; }
-.hito .tarjeta { grid-row: 1; grid-column: 1; }
-.hito:nth-of-type(even) .tarjeta { grid-column: 3; }
-.nodo { grid-row: 1; grid-column: 2; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 4px 6px; background: var(--bg); }
-.punto { width: 14px; height: 14px; background: var(--accent); }
-.cuando { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-.periodo { font-size: 13px; color: var(--text); white-space: nowrap; }
-.commits { font-size: 11px; color: var(--muted); }
-.nodo .spr { margin-top: 6px; }
-
-.tarjeta { padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; transition: border-color 0.15s; }
-.tarjeta:is(:hover, :focus-within) { border-color: var(--accent); }
-.tarjeta h3 { margin: 0; font-size: 26px; font-weight: 700; }
-.resumen { margin: 0; font-size: 17px; line-height: 1.55; color: var(--text); max-width: 56ch; }
-.stack { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-.stack li { padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 12px; color: var(--text-2); }
-
-.tarjeta summary { cursor: pointer; list-style: none; min-height: 32px; display: flex; align-items: center; font-size: 13px; color: var(--accent); }
-.tarjeta summary::-webkit-details-marker { display: none; }
-.tarjeta summary::after { content: "\00a0+"; content: "\00a0+" / ""; }
-.tarjeta details[open] summary::after { content: "\00a0−"; content: "\00a0−" / ""; }
-.tarjeta summary:hover { color: var(--accent-hover); }
-.tarjeta summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.detalle { padding-top: 8px; }
-.detalle p { margin: 0 0 10px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
-.detalle p:last-child { margin-bottom: 0; }
-.detalle strong { color: var(--text); font-weight: 500; }
-
-/* en angosto, una columna: la línea a la izquierda y el período sobre la tarjeta */
-@media (max-width: 860px) {
-  .recorrido { gap: 32px; }
-  .linea, .caminante { left: 28px; }
-  .hito { grid-template-columns: 56px minmax(0, 1fr); row-gap: 8px; }
-  .hito .tarjeta, .hito:nth-of-type(even) .tarjeta { grid-row: 2; grid-column: 2; }
-  .nodo { grid-row: 1; grid-column: 2; justify-self: stretch; flex-direction: row; justify-content: space-between; padding: 0; background: none; }
-  .punto { position: absolute; left: 21px; top: 13px; }
-  .cuando { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; text-align: left; }
-  .nodo .spr { margin-top: 0; }
+#proyectos {
+  position: relative;
+  --sobre-marca: #f2f2f2; /* texto sobre el color de cada app */
+  --upao-texto: #9cc6e0;
+  --upao-borde: #3f6e8a;
+  --apagado: #1b212b; /* ventanas apagadas y fondo de la escena */
+  --papel: #f2f2f2; /* la boleta de Corall-ERP */
+  --tinta: #0e0b09;
 }
 
-/* movimiento ligado al scroll; sin soporte o con movimiento reducido, todo queda visible y quieto.
-   Solo longhands: el minificador mete animation-timeline en el shorthand `animation` y Chrome lo descarta entero */
-@keyframes hito-entra { from { opacity: 0; transform: translateY(24px); } }
-@keyframes caminante-baja { from { top: 0; } to { top: calc(100% - 48px); } }
+/* comunes a destacados y filas */
+.stack { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.stack li { padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 12px; color: var(--text-2); }
+.construi-h, .hice-h { margin: 0 0 8px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.construi { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.construi li { display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--text); }
+.construi li::before { content: ""; flex: none; width: 12px; height: 9px; margin-top: 6px; background: var(--acento, var(--line-2)); border: 2px solid var(--line-2); }
+.reto { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.reto strong { color: var(--text); font-weight: 500; }
+
+/* un piso por módulo; el techo arriba */
+.edificio { display: flex; flex-direction: column-reverse; align-items: center; flex: none; }
+.piso { width: var(--w); height: 22px; margin-top: 2px; display: flex; gap: 7px; justify-content: center; align-items: center; background: var(--line); border: 2px solid var(--line-2); }
+.piso i { width: 11px; height: 9px; background: var(--luz, var(--accent)); }
+.techo { width: calc(var(--w) + 14px); height: 12px; background: var(--line-2); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.edificio.grande { --w: 96px; }
+.edificio.chico { --w: 64px; }
+.edificio.chico .piso { height: 16px; }
+.edificio.chico .piso i { width: 8px; height: 6px; background: var(--apagado); }
+.fila[open] .edificio.chico .piso i { background: var(--luz, var(--accent)); }
+.edificio.sin-dato .piso { border-style: dashed; background: transparent; }
+.edificio.sin-dato .piso i { background: var(--apagado); }
+
+/* el cartel de obra */
+.cartel-obra { position: relative; flex: 1 1 220px; min-width: 0; padding-bottom: 30px; }
+.cartel { margin: 0; padding: 12px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; background: var(--marca, var(--panel)); border: 4px solid var(--text); border-radius: 3px; font-family: var(--mono); font-size: 12px; line-height: 1.35; }
+.cartel dt { margin: 0; color: var(--acento-texto, var(--accent)); }
+.cartel dd { margin: 0; color: var(--sobre-marca); overflow-wrap: anywhere; }
+.cartel a { color: inherit; text-decoration: underline; }
+.pata { position: absolute; bottom: 0; left: 34px; width: 8px; height: 30px; background: #6b5844; }
+.pata + .pata { left: auto; right: 34px; }
+
+/* destacados: franja con el color y el logo de la app, cuerpo en dos columnas */
+/* overflow: clip y no hidden: hidden lo vuelve contenedor de scroll y el edificio no vería el scroll de la página.
+   hidden queda de respaldo en @supports, porque el minificador borra un `overflow: hidden` que va antes de clip */
+.destacado { margin-bottom: 28px; border: 1px solid var(--line); border-radius: 14px; overflow: clip; background: var(--panel); }
+@supports not (overflow: clip) { .destacado { overflow: hidden; } }
+.franja { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 16px 22px; background: var(--marca); border-bottom: 4px solid var(--acento); }
+.franja .logo { height: 34px; width: auto; }
+.franja .meta { margin-left: auto; font-size: 12px; color: var(--sobre-marca); }
+.cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 22px; }
+.cuerpo h3 { margin: 4px 0 8px; font-size: 30px; font-weight: 800; }
+.rol { font-size: 12px; color: var(--acento-texto); }
+.destacado .resumen { margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: var(--text-2); max-width: 60ch; }
+.hitos { margin: 0 0 18px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.hitos li { padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 6px; font-size: 12px; color: var(--text); }
+.hitos .cifra { color: var(--acento-texto); }
+.lado { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+/* la escena ocupa su alto desde el inicio para que nada salte; su dibujo va más abajo */
+.escena { container-type: inline-size; position: relative; height: 210px; overflow: hidden; background: var(--apagado); border: 3px solid var(--line-2); border-radius: 6px; }
+.cartel-y-obra { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+.cartel-y-obra .edificio { margin-left: auto; margin-right: auto; }
+.destacado .reto { padding-top: 16px; border-top: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  .cuerpo { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .destacado .reto { grid-column: 1 / -1; }
+}
+
+/* otros proyectos: lista compacta de <details> */
+.otros { margin: 44px 0 6px; font-size: 24px; font-weight: 800; }
+.otros-lede { margin: 0 0 14px; font-size: 15px; color: var(--text-2); }
+.fila { border-top: 1px solid var(--line); }
+.fila:last-child { border-bottom: 1px solid var(--line); }
+.fila summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; padding: 18px 8px; border-radius: 10px; }
+.fila summary::-webkit-details-marker { display: none; }
+.fila summary:hover { background: var(--panel); }
+.fila summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fila-texto { display: block; min-width: 0; }
+.fila-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.origen { padding: 2px 8px; border: 1px solid var(--line-2); border-radius: 5px; font-size: 11px; color: var(--text-2); }
+.origen.upao { border-color: var(--upao-borde); color: var(--upao-texto); }
+.fila .cuando { font-size: 11px; color: var(--muted); }
+.fila-nombre { display: block; margin: 8px 0 4px; font-size: 21px; font-weight: 700; color: var(--text); }
+.fila-nombre::after { margin-left: 8px; content: "+"; content: "+" / ""; font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--accent); }
+.fila[open] .fila-nombre::after { content: "−"; content: "−" / ""; }
+.fila-nombre .logo-chico { height: 18px; width: auto; margin-right: 8px; vertical-align: -2px; }
+.fila .resumen { display: block; font-size: 15px; line-height: 1.5; color: var(--text-2); max-width: 760px; }
+.abierto { display: grid; gap: 14px; padding: 4px 8px 24px; }
+.abierto .construi { margin: 0; }
+.abierto .escena { max-width: 560px; }
+.did { margin: 0 0 10px; font-size: 15px; line-height: 1.6; color: var(--text-2); max-width: 760px; }
+.gente { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+
+/* ── Las obras se mueven ──
+   Escenas en bucle con steps(), pausadas con el puntero encima (WCAG 2.2.2). Edificios y grúa, ligados al scroll.
+   Solo se animan opacity, transform y background-position. Sin animación (movimiento reducido o sin soporte),
+   lo que queda es el estado final: edificios armados, la boleta completa, el camión en la balanza. */
+
+/* comunes a las escenas */
+.escena .pie { position: absolute; left: 10px; top: 8px; font-size: 11px; color: var(--muted); }
+.escena .suelo { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: var(--line); border-top: 3px solid var(--line-2); }
+.escena .spr { position: absolute; }
+
+/* MaqinPro: el equipo avanza por la cinta y se detiene en cada etapa */
+.etapas { position: absolute; left: 10px; right: 10px; bottom: 62px; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; }
+.etapa { flex: 0 1 84px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font: 500 10px/1.3 var(--mono); color: var(--muted); text-align: center; }
+.etapa b { position: relative; display: block; width: 100%; height: 64px; background: var(--bg); border: 2px solid var(--line-2); }
+/* la etapa donde está el equipo se marca con el color de la app; quieta, la última */
+.etapa b::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--acento); opacity: 0; }
+.etapa:last-child b::after { opacity: 1; }
+.quien-recibe { left: calc(50% - 16px); bottom: 2px; }
+.bloques { position: absolute; left: 8px; right: 8px; bottom: 6px; height: 44px; display: flex; flex-direction: column-reverse; gap: 3px; }
+.bloques i { flex: none; height: 8px; background: var(--acento); }
+/* la tapa descubre los bloques de abajo hacia arriba, uno por paso (4 bloques de 11 px) */
+.bloques::after { content: ""; position: absolute; inset: 0; background: var(--bg); transform-origin: 50% 0; transform: scaleY(0); }
+.qr { position: absolute; left: calc(50% - 18px); top: 6px; width: 36px; height: 36px; background: conic-gradient(var(--bg) 25%, var(--papel) 0 50%, var(--bg) 0 75%, var(--papel) 0) 0 0 / 9px 9px; }
+.visto::before { content: "✓"; position: absolute; right: 4px; bottom: 0; font: 700 20px/1 var(--mono); color: #7fd9a5; }
+.sello { position: absolute; left: calc(50% - 20px); top: 10px; width: 40px; height: 40px; border-radius: 50%; border: 4px double var(--acento); }
+.cinta-taller { position: absolute; left: 0; right: 0; bottom: 22px; height: 6px; background: repeating-linear-gradient(90deg, var(--line-2) 0 10px, var(--line) 10px 20px); }
+/* el carril va del centro de la primera etapa al de la última: el equipo (46 px) cuelga de su borde derecho */
+.carril { --e: min(84px, (100% - 38px) / 4); position: absolute; bottom: 28px; height: 34px; left: calc(10px + var(--e) / 2 + 23px); right: calc(10px + var(--e) / 2 - 23px); }
+.equipo { position: absolute; right: 0; bottom: 0; width: 46px; height: 34px; background: #5a4a3a; border: 3px solid var(--line-2); }
+.equipo::after { content: ""; position: absolute; right: 4px; top: 4px; width: 14px; height: 14px; border-radius: 50%; border: 3px dashed var(--muted); }
+
+/* Corall-ERP: la boleta línea por línea y el expediente pestaña por pestaña */
+.boleta { position: absolute; left: 14px; top: 28px; width: calc(64% - 14px); overflow: hidden; display: grid; padding: 8px 10px; background: var(--papel); color: var(--tinta); font-size: 10px; line-height: 1.45; box-shadow: 4px 4px 0 #0b0e13; }
+.boleta .titulo { margin-bottom: 3px; font-weight: 700; color: var(--marca); border-bottom: 2px solid var(--marca); }
+.boleta .partida { display: flex; justify-content: space-between; gap: 8px; }
+.boleta .neto { border-top: 2px solid var(--tinta); font-weight: 700; }
+.expediente { position: absolute; right: 14px; top: 28px; width: calc(36% - 28px); height: 124px; background: #e8e4de; border: 3px solid #534437; }
+.pestanas { position: relative; display: flex; margin: -3px -3px 0; }
+.pestanas i { flex: 1; height: 14px; background: #534437; border-right: 2px solid #e8e4de; }
+.pestanas i:last-child { border-right: 0; }
+/* el color de la app pinta las pestañas de a una (cada pestaña ocupa un quinto) */
+.pestanas::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--marca) 0 calc(20% - 2px), transparent 0 20%); transform-origin: 0 50%; }
+.renglones { position: relative; display: grid; gap: 7px; padding: 10px; }
+.renglones i { height: 6px; background: #b8b0a6; }
+.renglones::after { content: ""; position: absolute; inset: 10px 0 0; background: #e8e4de; transform-origin: 50% 100%; transform: scaleY(0); }
+.quien-archiva { right: 22px; bottom: 22px; }
+/* en una escena angosta, la boleta sola */
+@container (max-width: 400px) {
+  .expediente, .quien-archiva { display: none; }
+  .boleta { width: auto; right: 14px; }
+}
+
+/* Comphill: el camión entra a la balanza, la garita lee el QR y suben las barras del panel */
+.balanza { position: absolute; left: 4%; bottom: 22px; width: 46%; height: 8px; background: var(--muted); }
+.camion { position: absolute; left: calc(4% + 6px); bottom: 38px; display: flex; align-items: flex-end; }
+.camion .caja { width: 96px; height: 44px; background: var(--marca); border: 3px solid var(--line-2); }
+.camion .cabina { width: 36px; height: 32px; background: var(--acento); border: 3px solid var(--line-2); border-left: 0; }
+.camion::after { content: ""; position: absolute; left: 14px; bottom: -8px; width: 12px; height: 12px; border-radius: 50%; background: #0b0e13; box-shadow: 56px 0 0 #0b0e13, 98px 0 0 #0b0e13; }
+.garita { position: absolute; left: 56%; bottom: 22px; width: 56px; height: 84px; background: var(--line); border: 3px solid var(--line-2); }
+.garita .lector { position: absolute; left: 0; right: 0; top: 6px; text-align: center; font-size: 11px; font-weight: 700; color: var(--acento-texto); }
+/* la luz de la garita: leyó el QR */
+.garita::after { content: ""; position: absolute; left: calc(50% - 5px); top: 24px; width: 10px; height: 6px; background: var(--acento); }
+.quien-vigila { left: calc(56% + 15px); bottom: 22px; }
+.barras { position: absolute; right: 4%; bottom: 30px; height: 110px; display: flex; gap: 5px; align-items: flex-end; }
+.barras i { width: 14px; height: var(--h); background: var(--acento); transform-origin: 50% 100%; }
+@container (max-width: 440px) {
+  .barras { gap: 4px; }
+  .barras i { width: 10px; }
+}
+
+/* la grúa del encabezado: en pantallas angostas no entra junto al texto */
+.grua { position: absolute; right: 32px; top: 24px; width: 300px; height: 130px; pointer-events: none; }
+.grua .pluma { position: absolute; right: 0; top: 0; width: 300px; height: 8px; background: repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 10px); border: 2px solid var(--line-2); }
+.grua .torre { position: absolute; right: 20px; top: 0; width: 10px; height: 130px; background: repeating-linear-gradient(45deg, var(--line-2) 0 3px, transparent 3px 8px); border: 2px solid var(--line-2); }
+/* el carro recorta el cable por arriba, así el gancho baja sin salirse de la pluma */
+.grua .carro { position: absolute; left: 200px; top: 10px; width: 22px; height: 110px; overflow: hidden; }
+.grua .gancho { display: flex; flex-direction: column; align-items: center; }
+.grua .cable { width: 2px; height: 70px; background: var(--muted); }
+.grua .carga { width: 22px; height: 10px; background: var(--accent); }
+@media (max-width: 999px) {
+  .grua { display: none; }
+}
+
+/* pausa con el puntero encima */
+.escena:hover, .escena:hover *, .escena:hover *::before, .escena:hover *::after { animation-play-state: paused; }
+
+@keyframes exp-cinta { to { background-position-x: 20px; } }
+/* el equipo se detiene en cada etapa: 4 paradas en 8 s */
+@keyframes exp-taller { 0%, 15% { transform: translateX(-100%); } 25%, 40% { transform: translateX(-66.667%); } 50%, 65% { transform: translateX(-33.333%); } 75%, 100% { transform: none; } }
+@keyframes exp-turno { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes exp-cotiza { 0%, 25% { transform: scaleY(1); } 45%, 100% { transform: scaleY(0); } }
+@keyframes exp-aprueba { 0%, 55% { opacity: 0; } 56%, 100% { opacity: 1; } }
+@keyframes exp-sella { 0%, 80% { opacity: 0; } 81%, 100% { opacity: 1; } }
+/* la partida --i aparece en el paso --i y se queda hasta que la boleta se reinicia: fuera del papel mientras --i va adelante */
+@keyframes exp-boleta {
+  0% { transform: translateX(120%); }
+  8% { transform: translateX(calc(clamp(0, var(--i), 1) * 120%)); }
+  20% { transform: translateX(calc(clamp(0, var(--i) - 1, 1) * 120%)); }
+  32% { transform: translateX(calc(clamp(0, var(--i) - 2, 1) * 120%)); }
+  44% { transform: translateX(calc(clamp(0, var(--i) - 3, 1) * 120%)); }
+  56% { transform: translateX(calc(clamp(0, var(--i) - 4, 1) * 120%)); }
+  68%, 92% { transform: none; }
+  93%, 100% { transform: translateX(120%); }
+}
+@keyframes exp-pestanas { 0% { transform: scaleX(0); } 70%, 100% { transform: none; } }
+@keyframes exp-renglones { 0% { transform: none; } 80%, 100% { transform: scaleY(0); } }
+@keyframes exp-llega { 0% { transform: translateX(-220px); } 35%, 100% { transform: none; } }
+@keyframes exp-lee { 0%, 45% { opacity: 0; } 46%, 100% { opacity: 1; } }
+@keyframes exp-sube { 0%, 45% { transform: scaleY(0.06); } 80%, 100% { transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinta-taller { animation: exp-cinta 1s steps(4) infinite; }
+  .carril { animation: exp-taller 8s steps(4) infinite; }
+  .etapa b::after { animation: exp-turno 8s step-end infinite; animation-delay: calc(var(--i) * 2s - 8s); }
+  .bloques::after { animation: exp-cotiza 8s steps(4) infinite; }
+  .visto::before { animation: exp-aprueba 8s step-end infinite; }
+  .sello { animation: exp-sella 8s step-end infinite; }
+  .boleta .partida { animation: exp-boleta 8s step-end infinite; }
+  .pestanas::after { animation: exp-pestanas 8s steps(5) infinite; }
+  .renglones::after { animation: exp-renglones 8s steps(7) infinite; }
+  .camion { animation: exp-llega 6s steps(10) infinite; }
+  .garita::after { animation: exp-lee 6s step-end infinite; }
+  .barras i { animation: exp-sube 6s steps(6) infinite backwards; animation-delay: calc(var(--i) * 0.2s); }
+}
+
+/* edificios y grúa, con el scroll. Solo longhands: el minificador mete animation-timeline en el shorthand y Chrome lo descarta */
+/* el edificio chico cae menos, para no invadir la fila de arriba */
+@keyframes exp-baja { from { transform: translateY(var(--caida, -90px)); opacity: 0; } }
+.edificio.chico { --caida: -36px; }
+@keyframes exp-carro { from { transform: translateX(-170px); } }
+@keyframes exp-gancho { from { transform: translateY(-50px); } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .recorrido { view-timeline: --recorrido block; }
-    .hito { animation-name: hito-entra; animation-timing-function: steps(6); animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% entry 200px; }
-    .caminante { animation-name: caminante-baja; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --recorrido; animation-range: contain 0% contain 100%; }
-    .caminante .spr { animation: spr-play var(--d) steps(var(--n)) infinite; }
+    /* los pisos bajan uno tras otro mientras el edificio sube por la pantalla; el techo, al final */
+    .edificio { view-timeline-name: --edificio; view-timeline-axis: block; }
+    .edificio > * { animation-name: exp-baja; animation-timeline: --edificio; animation-fill-mode: both; animation-timing-function: steps(5); animation-range: cover calc(5% + var(--i) * 4%) cover calc(15% + var(--i) * 4%); }
+    .grua { view-timeline-name: --grua; view-timeline-axis: block; }
+    .grua .carro, .grua .gancho { animation-timeline: --grua; animation-fill-mode: both; animation-timing-function: linear; animation-range: cover 0% cover 100%; }
+    .grua .carro { animation-name: exp-carro; }
+    .grua .gancho { animation-name: exp-gancho; }
   }
 }

@@ -1,0 +1,23 @@
+---
+// Corall-ERP: la boleta se arma línea por línea y el expediente se llena pestaña por pestaña. Va dentro de .escena (aria-hidden).
+import Sprite from '../../Sprite.astro';
+import { t, type Lang } from '../../../i18n';
+
+interface Props { lang: Lang }
+const x = t[Astro.props.lang].pro.escenas.corall;
+// montos dibujados, no cifras: descuentos con signo menos
+const montos = ['■■■■', '■■', '■', '−■', '−■', '■■■■'];
+---
+<span class="pie mono">{x.pie}</span>
+<div class="boleta mono">
+  <span class="titulo">{x.boleta}</span>
+  {x.lineas.map((l, i) => (
+    <span class:list={['partida', i === x.lineas.length - 1 && 'neto']} style={`--i:${i}`}><span class="concepto">{l}</span><span>{montos[i]}</span></span>
+  ))}
+</div>
+<div class="expediente">
+  <span class="pestanas"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="renglones"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</div>
+<Sprite name="archivista" anim="idle" scale={2} class="quien-archiva" />
+<div class="suelo"></div>

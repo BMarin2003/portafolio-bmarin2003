@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { bands, comoTrabajo, corall, games, manuales, oficios, screens } from '../src/data/site';
-import { cronologico } from '../src/lib/periodo';
+import { bands, comoTrabajo, games, manuales, oficios, proyectos, screens } from '../src/data/site';
+import type { Proyecto } from '../src/data/site';
+import { proyectosEn } from '../src/data/site.en';
 import { spriteMeta } from '../src/lib/sprite-meta';
 
 describe('oficios', () => {
@@ -8,16 +9,13 @@ describe('oficios', () => {
     expect(oficios.map((o) => o.sprite)).toEqual(['capataz', 'maestro', 'decorador', 'electricista', 'doble', 'archivista']);
   });
   it('cada sprite de oficios y de proyectos existe', () => {
-    for (const name of [...oficios.map((o) => o.sprite), ...corall.map((p) => p.sprite)]) {
+    for (const name of [...oficios.map((o) => o.sprite), ...proyectos.map((p) => p.sprite)]) {
       expect(() => spriteMeta(name, 'idle')).not.toThrow();
     }
   });
   it('ningún área nombra herramientas', () => {
-    const texto = [...oficios.map((o) => o.area), ...corall.map((p) => p.area)].join(' ');
+    const texto = [...oficios.map((o) => o.area), ...proyectos.map((p) => p.rol)].join(' ');
     expect(texto).not.toMatch(/hallmark|ponytail|superpowers|safety|obsidian/i);
-  });
-  it('cada proyecto trae su area', () => {
-    expect(corall.map((p) => p.area)).toEqual(['DESARROLLADOR', 'DISEÑO DE UI', 'PLATAFORMA · A MI CARGO', 'CIERRE DE PROYECTO', 'ERP INTERNO']);
   });
   it('comoTrabajo es un texto no vacío', () => {
     expect(typeof comoTrabajo).toBe('string');
@@ -25,23 +23,58 @@ describe('oficios', () => {
   });
 });
 
-describe('proyectos: período, commits, resumen y stack', () => {
-  const base = ['React', 'Ant Design', 'Bun', 'Elysia', 'PostgreSQL'];
-  const esperado: Record<string, [string, string | undefined, number, string[], string]> = {
-    'Totem Multimedia': ['2026-02', '2026-04', 259, base, 'Mi primer proyecto en CorAll: construí funcionalidades y presenté cada avance al cliente.'],
-    CCAE: ['2026-03', '2026-03', 9, ['React', 'Ant Design'], 'Diseñé un par de interfaces de la extranet de un sistema de arbitrajes.'],
-    'Corall-ERP': ['2026-04', undefined, 581, [...base, 'Drizzle'], 'El ERP con el que CorAll organiza su trabajo; levanté los procesos de cada área antes de convertirlos en módulos.'],
-    MaqinPro: ['2026-08', undefined, 1493, [...base, 'Drizzle', 'Playwright'], 'Plataforma de un taller de maquinaria y portal de sus clientes; a mi cargo desde la mitad del proyecto.'],
-    Comphill: ['2026-09', '2026-10', 136, base, 'Con Luis Mostacero cerramos el sistema de operaciones de un mercado mayorista que había construido otra persona.'],
-  };
-  it('cada proyecto trae los valores de la spec', () => {
-    for (const p of corall) {
-      const [desde, hasta, commits, stack, resumen] = esperado[p.name];
-      expect({ desde: p.desde, hasta: p.hasta, commits: p.commits, stack: p.stack, resumen: p.resumen }).toEqual({ desde, hasta, commits, stack, resumen });
-    }
+describe('proyectos de Experiencia', () => {
+  const textos = (x: unknown): string[] => (typeof x === 'string' ? [x] : Array.isArray(x) ? x.flatMap(textos) : x && typeof x === 'object' ? Object.values(x).flatMap(textos) : []);
+  const nombres = ['MaqinPro', 'Corall-ERP', 'Comphill', 'Totem Multimedia', 'CCAE', 'Control de asistencia IoT', 'Reconocimiento facial'];
+  it('el orden', () => {
+    expect(proyectos.map((p) => p.name)).toEqual(nombres);
   });
-  it('el orden cronológico', () => {
-    expect(cronologico(corall).map((p) => p.name)).toEqual(['Totem Multimedia', 'CCAE', 'Corall-ERP', 'MaqinPro', 'Comphill']);
+  it('los destacados', () => {
+    expect(proyectos.filter((p) => p.destacado).map((p) => p.name)).toEqual(['MaqinPro', 'Corall-ERP']);
+  });
+  it('los roles, en orden', () => {
+    expect(proyectos.map((p) => p.rol)).toEqual(['DESARROLLADOR ÚNICO', 'DESARROLLADOR · LEVANTAMIENTO DE PROCESOS', 'CIERRE DE PROYECTO', 'DESARROLLADOR', 'DISEÑO DE UI', 'APP ADMINISTRATIVA', 'API Y MODELO']);
+  });
+  it('el origen', () => {
+    proyectos.slice(0, 5).forEach((p) => expect(p.origen).toEqual({ tipo: 'empresa', nombre: 'CorAll D&R' }));
+    expect(proyectos[5].origen).toEqual({ tipo: 'curso', nombre: 'UPAO · Internet de las cosas' });
+    expect(proyectos[6].origen).toEqual({ tipo: 'curso', nombre: 'UPAO · Percepción computacional' });
+  });
+  it('un ítem de «lo que construí» por módulo', () => {
+    expect(proyectos.map((p) => p.construi.length)).toEqual([6, 4, 5, 0, 1, 4, 3]);
+    expect(proyectos[4].construi).toEqual(['Diseño de un par de interfaces de su extranet.']);
+  });
+  it('MaqinPro trae sus 4 hitos', () => {
+    expect(proyectos[0].hitos?.map((h) => h.cifra)).toEqual(['636', '42', '2 349', '51']);
+    expect(proyectos.slice(1).every((p) => !p.hitos)).toBe(true);
+  });
+  it('solo los 3 primeros tienen marca, con su logo', () => {
+    expect(proyectos.map((p) => Boolean(p.marca))).toEqual([true, true, true, false, false, false, false]);
+    proyectos.slice(0, 3).forEach((p) => expect(p.marca?.logo.src, p.name).toBeTruthy());
+    expect(proyectos.slice(0, 3).map((p) => p.marca?.fondo)).toEqual(['#1a1a1a', '#b11820', '#251f5b']);
+  });
+  it('ya no llevan commits', () => {
+    for (const p of proyectos) expect(p, p.name).not.toHaveProperty('commits');
+  });
+  it('rol, resumen, construi e hitos no dan protagonismo a la IA (es y en)', () => {
+    const vistos = (p: Proyecto) => textos([p.rol, p.resumen, p.construi, p.hitos]);
+    for (const p of proyectos) for (const t of vistos(p)) expect(t, p.name).not.toMatch(/Claude|IA\b|inteligencia artificial/);
+    for (const p of proyectosEn) for (const t of vistos(p)) expect(t, p.name).not.toMatch(/Claude|\bAI\b|artificial intelligence/i);
+  });
+  it('períodos', () => {
+    const per = Object.fromEntries(proyectos.map((p) => [p.name, [p.desde, p.hasta]]));
+    expect(per['Control de asistencia IoT']).toEqual(['2025-11', '2025-12']);
+    expect(per['Reconocimiento facial']).toEqual(['2025-06', '2025-06']);
+    expect(per.MaqinPro).toEqual(['2026-08', undefined]);
+    expect(per['Corall-ERP']).toEqual(['2026-04', undefined]);
+    expect(per.Comphill).toEqual(['2026-09', '2026-10']);
+    expect(per['Totem Multimedia']).toEqual(['2026-02', '2026-04']);
+    expect(per.CCAE).toEqual(['2026-03', '2026-03']);
+  });
+  it('MaqinPro: el equipo de hoy y el did sin "a mi cargo"', () => {
+    expect(proyectos[0].did).not.toMatch(/mitad del proyecto/);
+    expect(proyectos[0].did).toContain('Luis Hume');
+    expect(proyectos[0].people.companeros.map((c) => c.name)).toEqual(['Luis Hume', 'Adrian Cisneros', 'Alfredo Guzman', 'Angelmauricio Oncoy']);
   });
 });
 

@@ -1,0 +1,19 @@
+---
+// El cartel de obra: un dt y un dd por fila, sobre el color de la app.
+// Un dd es texto o una lista de personas (con enlace si tienen url), unidas con « · ».
+import type { Marca, Person } from '../../../data/site';
+
+interface Props { filas: [string, string | Person[]][]; marca?: Marca }
+const { filas, marca } = Astro.props;
+---
+<div class="cartel-obra">
+  <dl class="cartel" style={marca && `--marca:${marca.fondo};--acento-texto:${marca.textoAcento}`}>
+    {filas.map(([dt, dd]) => (
+      <Fragment>
+        <dt>{dt}</dt>
+        <dd>{typeof dd === 'string' ? dd : dd.map((q, i) => <Fragment>{i > 0 && ' · '}{q.url ? <a href={q.url}>{q.name}</a> : q.name}</Fragment>)}</dd>
+      </Fragment>
+    ))}
+  </dl>
+  <span class="pata" aria-hidden="true"></span><span class="pata" aria-hidden="true"></span>
+</div>

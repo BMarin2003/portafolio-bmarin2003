@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { proyectos } from '../src/data/site';
 
 // Contraste WCAG 2.x: (L1 + 0,05) / (L2 + 0,05) con la luminancia relativa de sRGB.
 const luz = (hex: string) => {
@@ -16,6 +17,12 @@ const css = (f: string) => readFileSync(new URL(`../src/styles/${f}`, import.met
 const tk = Object.fromEntries([...css('global.css').matchAll(/--([a-z0-9-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
 const cieloDia = css('puerta.css').match(/\.puerta-band \{[^}]*background: (#[0-9a-f]{6})/i)![1];
 const cieloNoche = css('puerta.css').match(/\.puerta-noche \{[^}]*background: (#[0-9a-f]{6})/i)![1];
+// Experiencia: el texto claro sobre los colores de cada app y la etiqueta UPAO salen del CSS; los colores de cada app, de los datos.
+const sobreMarca = css('proyectos.css').match(/--sobre-marca:\s*(#[0-9a-f]{6})/i)![1];
+const upao = css('proyectos.css').match(/--upao-texto:\s*(#[0-9a-f]{6})/i)![1];
+const marcas = proyectos.flatMap((p) => (p.marca ? [[p.name, p.marca] as const] : []));
+const marca = (nombre: string) => proyectos.find((p) => p.name === nombre)!.marca!;
+const [apagado, papel, tinta] = ['apagado', 'papel', 'tinta'].map((v) => css('proyectos.css').match(new RegExp(`--${v}:\\s*(#[0-9a-f]{6})`, 'i'))![1]);
 const fichaFondo = css('casa.css').match(/\.ficha-titulo \{[^}]*background: (#[0-9a-f]{6})/i)![1];
 
 // [texto, fondo, dónde]. Todo texto del sitio es «normal» para AA (4,5:1), aunque haya títulos grandes.
@@ -32,6 +39,19 @@ const pares: [string, string, string][] = [
     [tk[t], cieloNoche, `puerta de noche: ${t}`] as [string, string, string],
   ]),
   [tk.text, fichaFondo, 'casa: tarjeta con título'],
+  // Experiencia: texto claro y rótulos del cartel sobre el color de cada app; el rol y las cifras, sobre el bloque (--panel).
+  ...marcas.flatMap(([n, m]) => [
+    [sobreMarca, m.fondo, `${n}: texto sobre su color`] as [string, string, string],
+    [m.textoAcento, m.fondo, `${n}: rótulos del cartel`] as [string, string, string],
+    [m.textoAcento, tk.panel, `${n}: rol y cifras sobre el bloque`] as [string, string, string],
+  ]),
+  [upao, tk.bg, 'etiqueta UPAO sobre bg'],
+  [upao, tk.panel, 'etiqueta UPAO sobre panel'],
+  // Las escenas: rótulos sobre su fondo, la boleta de Corall-ERP y el «QR» de la garita de Comphill.
+  [tk.muted, apagado, 'escenas: rótulos'],
+  [tinta, papel, 'boleta: líneas'],
+  [marca('Corall-ERP').fondo, papel, 'boleta: título con el color de la app'],
+  [marca('Comphill').textoAcento, tk.line, 'garita: QR'],
 ];
 
 describe('contraste AA de los tokens', () => {
