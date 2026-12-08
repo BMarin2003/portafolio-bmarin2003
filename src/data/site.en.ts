@@ -1,4 +1,4 @@
-import { esteSitio, oficios, proyectos, screens } from './site';
+import { oficios, proyectos, screens } from './site';
 import type { Credit, Oficio, Proyecto } from './site';
 
 const corallDR = { tipo: 'empresa', nombre: 'CorAll D&R' } as const;
@@ -120,4 +120,3 @@ export const screensEn: Credit[] = screens.map((s) => ({ ...s, title: titulosEn[
 export const comoTrabajoEn =
   'I use Claude daily as a work tool. AI writes code fast; what it does not do for me is understand what the Maqinpro workshop needs or how detracciones (a Peruvian tax withholding system) work for a small business. That part (asking, understanding, deciding and reviewing) is my job.';
 
-export const esteSitioEn = { ...esteSitio, name: 'This site' };

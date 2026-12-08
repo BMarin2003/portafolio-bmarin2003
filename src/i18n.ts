@@ -1,5 +1,5 @@
-import { comoTrabajo, esteSitio, games, oficios, proyectos, screens } from './data/site';
-import { comoTrabajoEn, esteSitioEn, oficiosEn, proyectosEn, screensEn } from './data/site.en';
+import { comoTrabajo, games, oficios, proyectos, screens } from './data/site';
+import { comoTrabajoEn, oficiosEn, proyectosEn, screensEn } from './data/site.en';
 import type { Lang } from './lib/casa/textos';
 
 export type { Lang };
@@ -15,8 +15,8 @@ export const otraRuta = (pathname: string): { lang: Lang; path: string } =>
 
 export const contenido = (lang: Lang) =>
   lang === 'en'
-    ? { proyectos: proyectosEn, esteSitio: esteSitioEn, oficios: oficiosEn, comoTrabajo: comoTrabajoEn, screens: screensEn, games }
-    : { proyectos, esteSitio, oficios, comoTrabajo, screens, games };
+    ? { proyectos: proyectosEn, oficios: oficiosEn, comoTrabajo: comoTrabajoEn, screens: screensEn, games }
+    : { proyectos, oficios, comoTrabajo, screens, games };
 
 export const t = {
   es: {
@@ -50,8 +50,10 @@ export const t = {
         comphill: { pie: 'pesaje, garita y panel' },
       },
       oficiosKicker: '02 · STACK',
-      oficiosH2: 'Herramientas por área',
-      oficiosLede: 'Herramientas que he usado en trabajo real, agrupadas por área.',
+      oficiosH2: 'Stack',
+      oficiosLede: 'Con lo que construyo en el día a día. Qué usé en cada proyecto está en ',
+      oficiosLedeEnlace: 'Experiencia',
+      ficha: { lenguajes: 'lenguajes', titulo: 'ficha técnica' },
       iaKicker: '03 · CÓMO TRABAJO',
       iaH2: 'Proceso de trabajo con IA',
       ciclo: {
@@ -69,11 +71,6 @@ export const t = {
       puertaH2: 'Fuera del trabajo',
       puertaP: 'Rol, juegos, series y lo que suena ahora en Spotify.',
       puertaCta: 'entrar a la casa →',
-      areas: {
-        enLaObra: 'En proyectos:',
-        numero: 'El número: en cuántos proyectos (de Experiencia y este sitio) la usé.',
-        sinProyectos: 'Herramientas de uso diario; no forman parte del stack de los proyectos listados.',
-      },
     },
     casa: {
       title: 'La casa de Bryan',
@@ -121,8 +118,10 @@ export const t = {
         comphill: { pie: 'weighing, gate and dashboard' },
       },
       oficiosKicker: '02 · STACK',
-      oficiosH2: 'Tools by area',
-      oficiosLede: 'Tools I have used in real work, grouped by area.',
+      oficiosH2: 'Stack',
+      oficiosLede: 'What I build with day to day. What I used on each project is in ',
+      oficiosLedeEnlace: 'Experience',
+      ficha: { lenguajes: 'languages', titulo: 'tech sheet' },
       iaKicker: '03 · HOW I WORK',
       iaH2: 'My AI-assisted process',
       ciclo: {
@@ -140,11 +139,6 @@ export const t = {
       puertaH2: 'Outside work',
       puertaP: 'Role-playing, games, shows and what is playing on Spotify right now.',
       puertaCta: 'enter the house →',
-      areas: {
-        enLaObra: 'Used on:',
-        numero: 'The number: how many projects (in Experience and this site) I used it on.',
-        sinProyectos: 'Everyday tools; not part of the stack of the projects listed.',
-      },
     },
     casa: {
       title: 'Bryan’s house',

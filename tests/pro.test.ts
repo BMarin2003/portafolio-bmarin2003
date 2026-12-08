@@ -3,10 +3,9 @@ import { Window } from 'happy-dom';
 import { beforeAll, describe, expect, it } from 'vitest';
 import Index from '../src/pages/index.astro';
 import Casa from '../src/pages/casa.astro';
-import { comoTrabajo, esteSitio, oficios, proyectos } from '../src/data/site';
+import { comoTrabajo, oficios, proyectos } from '../src/data/site';
 import { peopleGroups } from '../src/lib/text';
 import { periodo } from '../src/lib/periodo';
-import { proyectosDe } from '../src/lib/uso';
 
 const parse = (html: string) => {
   const win = new Window();
@@ -181,55 +180,38 @@ describe('/ · las obras se mueven', () => {
   });
 });
 
-describe('/ · áreas', () => {
-  const areas = ['Planificación y método', 'Backend y datos', 'Frontend y diseño', 'Infraestructura y despliegue', 'Calidad y seguridad', 'Documentación y conocimiento'];
-  const paneles = () => [...index.querySelectorAll('#oficios .panel-area')];
-  it('seis pestañas nativas, la primera elegida', () => {
-    const radios = [...index.querySelectorAll('#oficios input[type="radio"][name="area"]')];
-    expect(radios.length).toBe(6);
-    radios.forEach((r, i) => {
-      const label = index.querySelector(`#oficios label[for="${r.id}"]`);
-      expect(text(label), areas[i]).toBe(areas[i]);
-      expect(label?.querySelector('.spr')?.getAttribute('style')).toContain(`url(/sprites/${oficios[i].sprite}.png)`);
+describe('/ · stack', () => {
+  const filas = () => [...index.querySelectorAll('#oficios .ficha-fila')];
+  const conHerramientas = oficios.filter((o) => o.tags.length > 0);
+  it('título, bajada con enlace a Experiencia y sin pestañas', () => {
+    expect(text(index.querySelector('#oficios h2'))).toBe('Stack');
+    const lede = index.querySelector('#oficios .seccion-lede');
+    expect(text(lede)).toBe('Con lo que construyo en el día a día. Qué usé en cada proyecto está en Experiencia.');
+    expect(lede?.querySelector('a')?.getAttribute('href')).toBe('#proyectos');
+    expect(index.querySelectorAll('#oficios input[type="radio"]').length).toBe(0);
+    expect(index.querySelector('#oficios [role="radiogroup"]')).toBeNull();
+  });
+  it('cabecera con lenguajes y ficha técnica', () => {
+    const cab = text(index.querySelector('#oficios .ficha-cab'));
+    expect(cab).toContain('TypeScript · SQL · Python');
+    expect(cab).toContain('ficha técnica');
+    expect(cab).toContain('Bryan Marin');
+  });
+  it('5 filas, cada una con su monigote, su área y sus herramientas en orden', () => {
+    expect(filas().length).toBe(5);
+    expect(filas().map((f) => text(f.querySelector('h3')))).toEqual(['Planificación y método', 'Backend y datos', 'Frontend y diseño', 'Infraestructura y despliegue', 'Calidad y seguridad']);
+    filas().forEach((f, i) => {
+      expect(f.querySelector('.spr')?.getAttribute('style')).toContain(`url(/sprites/${conHerramientas[i].sprite}.png)`);
+      expect([...f.querySelectorAll('.herramientas li')].map(text)).toEqual(conHerramientas[i].tags);
     });
-    expect(radios[0].hasAttribute('checked')).toBe(true);
-    expect(radios.slice(1).some((r) => r.hasAttribute('checked'))).toBe(false);
-    const grupo = index.querySelector('#oficios [role="radiogroup"]');
-    expect(grupo?.getAttribute('aria-labelledby')).toBe('oficios-h');
-    expect(grupo?.querySelectorAll('input[type="radio"]').length).toBe(6);
+    expect(text(index.querySelector('#oficios'))).not.toContain('Documentación y conocimiento');
   });
-  it('cada panel tiene su área, herramientas y uso, sin nombres de oficio', () => {
-    expect(paneles().map((p) => text(p.querySelector('h3')))).toEqual(areas);
-    expect(indexHtml).not.toMatch(/Capataz|Maestro de obra|Decorador|Electricista|Doble de riesgo|Archivista/);
-    oficios.forEach((o, i) => {
-      const lis = [...paneles()[i].querySelectorAll('li')];
-      expect(lis.map((li) => text(li.querySelector('.herr')))).toEqual(o.tags);
-      o.tags.forEach((tag, j) => {
-        const usados = proyectosDe(tag, [...proyectos, esteSitio]);
-        const n = lis[j].querySelector('.n');
-        if (usados.length === 0) return expect(n, tag).toBeNull();
-        expect(text(n), tag).toBe(String(usados.length));
-        expect(n?.getAttribute('title'), tag).toBe(usados.join(', '));
-        expect(text(lis[j].querySelector('.sr')), tag).toBe(`(${usados.join(', ')})`);
-      });
-    });
-    expect(text(paneles()[1].querySelector('li .n'))).toBe('4');
-  });
-  it('En proyectos', () => {
-    expect(text(paneles()[1])).toContain('En proyectos: Reconocimiento facial, Totem Multimedia, Corall-ERP, MaqinPro, Comphill. El número: en cuántos proyectos (de Experiencia y este sitio) la usé.');
-    expect(text(paneles()[3])).toContain('En proyectos: Este sitio.');
-    expect(text(paneles()[4])).toContain('En proyectos: MaqinPro, Este sitio.');
-    expect(text(paneles()[5])).toContain('Herramientas de uso diario; no forman parte del stack de los proyectos listados.');
-    expect(text(paneles()[5])).not.toContain('En proyectos');
-  });
-  it('las etiquetas son herramientas, no prácticas', () => {
-    const calidad = oficios.find((o) => o.sprite === 'doble')!;
-    expect(calidad.tags).toEqual(['Playwright', 'Vitest', 'Testing Library', 'ESLint', 'axe', 'Lighthouse', 'Sentry', 'Postman']);
-    expect(oficios.flatMap((o) => o.tags)).not.toContain('Caja negra');
+  it('sin conteos de uso', () => {
+    expect(index.querySelectorAll('#oficios .n, #oficios .donde').length).toBe(0);
   });
   it('el certificado queda en Planificación, sin datos personales', () => {
-    expect(text(paneles()[0])).toContain('Programa de especialización en Metodologías Ágiles · IED Stratton · 120 h · 19/20');
-    expect(paneles().slice(1).some((p) => text(p)?.includes('IED Stratton'))).toBe(false);
+    expect(text(filas()[0].querySelector('.cert'))).toBe('Programa de especialización en Metodologías Ágiles · IED Stratton · 120 h · 19/20');
+    expect(filas().slice(1).some((f) => text(f)?.includes('IED Stratton'))).toBe(false);
     expect(indexHtml).not.toMatch(/72539291/);
   });
 });
