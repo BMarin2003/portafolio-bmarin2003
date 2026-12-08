@@ -205,6 +205,7 @@ describe('/ · stack', () => {
       expect([...f.querySelectorAll('.herramientas li')].map(text)).toEqual(conHerramientas[i].tags);
     });
     expect(text(index.querySelector('#oficios'))).not.toContain('Documentación y conocimiento');
+    expect(indexHtml).not.toMatch(/Capataz|Maestro de obra|Decorador|Electricista|Doble de riesgo|Archivista/);
   });
   it('sin conteos de uso', () => {
     expect(index.querySelectorAll('#oficios .n, #oficios .donde').length).toBe(0);
