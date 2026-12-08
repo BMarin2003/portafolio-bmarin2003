@@ -203,24 +203,24 @@ export const oficios: Oficio[] = [
   {
     sprite: 'capataz',
     area: 'Planificación y método',
-    tags: ['PMBOK', 'ITIL', 'Scrum', 'Kanban', 'Jira', 'Trello'],
+    tags: ['Scrum', 'Kanban'],
     cert: 'Programa de especialización en Metodologías Ágiles · IED Stratton · 120 h · 19/20',
   },
-  { sprite: 'maestro', area: 'Backend y datos', tags: ['Bun / Elysia', 'PostgreSQL', 'Drizzle', 'OpenAPI', 'Node.js', 'Java / Spring', 'FastAPI', 'MySQL'] },
-  { sprite: 'decorador', area: 'Frontend y diseño', tags: ['React', 'Vite', 'Ant Design', 'Astro', 'Angular', 'Tailwind'] },
+  { sprite: 'maestro', area: 'Backend y datos', tags: ['Bun', 'Elysia', 'PostgreSQL', 'Drizzle', 'Redis', 'FastAPI'] },
+  { sprite: 'decorador', area: 'Frontend y diseño', tags: ['React', 'Ant Design', 'Astro', 'React Native'] },
   {
     sprite: 'electricista',
     area: 'Infraestructura y despliegue',
-    tags: ['Docker', 'Cloudflare', 'GitHub Actions', 'Turborepo', 'Infisical', 'Tailscale', 'AWS', 'Nginx', 'Terraform', 'Jenkins'],
+    tags: ['Docker', 'Cloudflare', 'GitHub Actions', 'Turborepo'],
   },
-  { sprite: 'doble', area: 'Calidad y seguridad', tags: ['Playwright', 'Vitest', 'Testing Library', 'ESLint', 'axe', 'Lighthouse', 'Sentry', 'Postman'] },
-  { sprite: 'archivista', area: 'Documentación y conocimiento', tags: ['Obsidian', 'Notion', 'Markdown'] },
+  { sprite: 'doble', area: 'Calidad y seguridad', tags: ['Playwright', 'Vitest', 'Lighthouse', 'Sentry'] },
+  { sprite: 'archivista', area: 'Documentación y conocimiento', tags: [] },
 ];
 
-export const comoTrabajo = 'Uso Claude a diario como herramienta de trabajo. La IA escribe código rápido; lo que no hace por mí es entender qué necesita el taller de Maqinpro o cómo funcionan las detracciones de una PYME. Esa parte (preguntar, entender, decidir y revisar) es mi trabajo.';
+/** Cabecera de la ficha de Stack. */
+export const lenguajes: string[] = ['TypeScript', 'SQL', 'Python'];
 
-/** Este sitio cuenta como un uso más en el stack: solo lo que este repo usa de verdad. */
-export const esteSitio = { name: 'Este sitio', desde: '2026-11', stack: ['Astro', 'Cloudflare', 'GitHub Actions', 'Vitest', 'Lighthouse'] };
+export const comoTrabajo = 'Uso Claude a diario como herramienta de trabajo. La IA escribe código rápido; lo que no hace por mí es entender qué necesita el taller de Maqinpro o cómo funcionan las detracciones de una PYME. Esa parte (preguntar, entender, decidir y revisar) es mi trabajo.';
 
 const steam = (title: string, id: number, cover: ImageMetadata): Credit => ({
   title,

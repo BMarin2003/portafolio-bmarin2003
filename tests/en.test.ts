@@ -5,11 +5,10 @@ import Index from '../src/pages/index.astro';
 import IndexEn from '../src/pages/en/index.astro';
 import CasaEn from '../src/pages/en/casa.astro';
 import { oficios, proyectos, screens } from '../src/data/site';
-import { esteSitioEn, proyectosEn, oficiosEn, screensEn } from '../src/data/site.en';
+import { proyectosEn, oficiosEn, screensEn } from '../src/data/site.en';
 import { href, otraRuta } from '../src/i18n';
 import { groupSeparator, opening, peopleGroups, separator } from '../src/lib/text';
 import { periodo } from '../src/lib/periodo';
-import { proyectosDe } from '../src/lib/uso';
 import { findPlaceholders } from '../scripts/check-placeholders.mjs';
 
 const parse = (html: string) => {
@@ -136,7 +135,7 @@ describe('/en/', () => {
       if (p.challenge) expect(text(f.querySelector('[data-challenge]')), p.name).toBe(`The challenge: ${p.challenge}`);
     });
     expect(text(en.querySelector('#proyectos'))).not.toContain('esteemed');
-    expect([...en.querySelectorAll('#oficios h3')].map(text)).toEqual(oficiosEn.map((o) => o.area));
+    expect([...en.querySelectorAll('#oficios h3')].map(text)).toEqual(oficiosEn.filter((o) => o.tags.length > 0).map((o) => o.area));
     expect(enHtml).not.toMatch(/Foreman|Master builder|Stunt double|Archivist/);
   });
   it('la obra dice las áreas en inglés', () => {
@@ -192,33 +191,22 @@ describe('/en/ · the door', () => {
   });
 });
 
-describe('/en/ · areas', () => {
-  const paneles = () => [...en.querySelectorAll('#oficios .panel-area')];
-  it('six native tabs labelled with their area, the first one chosen', () => {
-    const radios = [...en.querySelectorAll('#oficios input[type="radio"][name="area"]')];
-    expect(radios.length).toBe(6);
-    radios.forEach((r, i) => expect(text(en.querySelector(`#oficios label[for="${r.id}"]`))).toBe(oficiosEn[i].area));
-    expect(radios[0].hasAttribute('checked')).toBe(true);
+describe('/en/ · stack', () => {
+  const filas = () => [...en.querySelectorAll('#oficios .ficha-fila')];
+  it('title, lede linking to Experience, header in English', () => {
+    expect(text(en.querySelector('#oficios h2'))).toBe('Stack');
+    const lede = en.querySelector('#oficios .seccion-lede');
+    expect(text(lede)).toBe('What I build with day to day. What I used on each project is in Experience.');
+    expect(lede?.querySelector('a')?.getAttribute('href')).toBe('#proyectos');
+    const cab = text(en.querySelector('#oficios .ficha-cab'));
+    expect(cab).toContain('languages');
+    expect(cab).toContain('tech sheet');
+    expect(cab).not.toContain('lenguajes');
+    expect(cab).not.toContain('ficha técnica');
   });
-  it('each panel has its area, tools and usage', () => {
-    expect(paneles().map((p) => text(p.querySelector('h3')))).toEqual(oficiosEn.map((o) => o.area));
-    oficiosEn.forEach((o, i) => {
-      const lis = [...paneles()[i].querySelectorAll('li')];
-      expect(lis.map((li) => text(li.querySelector('.herr')))).toEqual(o.tags);
-      o.tags.forEach((tag, j) => {
-        const usados = proyectosDe(tag, [...proyectosEn, esteSitioEn]);
-        const n = lis[j].querySelector('.n');
-        if (usados.length === 0) return expect(n, tag).toBeNull();
-        expect(text(n), tag).toBe(String(usados.length));
-        expect(n?.getAttribute('title'), tag).toBe(usados.join(', '));
-      });
-    });
-  });
-  it('Used on, everyday tools and the credential', () => {
-    expect(text(paneles()[1])).toContain('Used on: Face recognition, Totem Multimedia, Corall-ERP, MaqinPro, Comphill. The number: how many projects (in Experience and this site) I used it on.');
-    expect(text(paneles()[3])).toContain('Used on: This site.');
-    expect(text(paneles()[5])).toContain('Everyday tools; not part of the stack of the projects listed.');
-    expect(text(paneles()[0])).toContain(oficiosEn[0].cert);
+  it('five rows with their English area and the credential in the first', () => {
+    expect(filas().map((f) => text(f.querySelector('h3')))).toEqual(oficiosEn.filter((o) => o.tags.length > 0).map((o) => o.area));
+    expect(text(filas()[0].querySelector('.cert'))).toBe(oficiosEn[0].cert);
   });
 });
 
