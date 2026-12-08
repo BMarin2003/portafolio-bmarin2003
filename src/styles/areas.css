@@ -1,9 +1,9 @@
 /* Stack de / como ficha técnica (cuadro de rótulo de un plano). Por qué: docs/superpowers/specs/2026-12-08-stack-ficha-design.md */
 
 .ficha { max-width: 820px; border: 2px solid var(--text); border-radius: 3px; background: var(--panel); }
-.ficha-cab { display: grid; grid-template-columns: 1fr auto; border-bottom: 2px solid var(--text); }
+.ficha-cab { display: grid; border-bottom: 2px solid var(--text); }
 .ficha-cab p { margin: 0; padding: 10px 16px; font-size: 15px; color: var(--text); }
-.ficha-cab p + p { border-left: 2px solid var(--text); }
+.ficha-cab p + p { border-top: 1px solid var(--line-2); }
 .rot { display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
 .ficha-filas { margin: 0; padding: 0; list-style: none; }
@@ -17,6 +17,8 @@
 
 /* desde 640 px: monigote | área | herramientas, con las celdas separadas como en un plano */
 @media (min-width: 640px) {
+  .ficha-cab { grid-template-columns: 1fr auto; }
+  .ficha-cab p + p { border-top: 0; border-left: 2px solid var(--text); }
   .ficha-fila { grid-template-columns: 56px 240px 1fr; gap: 0; padding: 0; align-items: stretch; }
   .ficha-fila > .spr { justify-self: center; align-self: center; margin: 10px 0; }
   .ficha .area { display: flex; align-items: center; padding: 12px 16px; border-left: 1px solid var(--line-2); border-right: 1px solid var(--line-2); }
