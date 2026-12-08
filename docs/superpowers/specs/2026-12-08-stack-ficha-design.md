@@ -8,8 +8,8 @@ La sección Stack (02) hoy son 6 pestañas con 41 herramientas y conteos de uso.
 Referencias revisadas: midudev, MoureDev, Adevsays y Brittany Chiang no tienen sección de stack (las tecnologías van por proyecto); Adrián lo resume en un bloque de pocas líneas. La ficha sigue esa idea con el lenguaje visual del sitio (cuadro de rótulo de plano, como el cartel de Experiencia), no el de una terminal.
 
 ## Objetivos
-- Una ficha: arriba los lenguajes; debajo una fila por área técnica, con su monigote, su nombre y sus herramientas.
-- Solo lo técnico. Fuera: Planificación y método (Scrum, Kanban, el certificado) y Documentación y conocimiento.
+- Una ficha: arriba los lenguajes; debajo 5 filas, cada una con su monigote, su nombre de área y sus herramientas.
+- Enfoque técnico, más la fila de método (decisión de Bryan, para no perder al capataz). Fuera: Documentación y conocimiento.
 - Sin pestañas, sin conteos y sin JS.
 
 ## No objetivos
@@ -20,6 +20,7 @@ Referencias revisadas: midudev, MoureDev, Adevsays y Brittany Chiang no tienen s
 | Fila | Herramientas |
 |---|---|
 | Lenguajes | TypeScript · SQL · Python |
+| Planificación y método | Scrum · Kanban, y debajo el certificado: Programa de especialización en Metodologías Ágiles · IED Stratton · 120 h · 19/20 |
 | Backend y datos | Bun · Elysia · PostgreSQL · Drizzle · Redis · FastAPI |
 | Frontend y diseño | React · Ant Design · Astro · React Native |
 | Infraestructura y despliegue | Docker · Cloudflare · GitHub Actions · Turborepo |
@@ -31,11 +32,10 @@ Referencias revisadas: midudev, MoureDev, Adevsays y Brittany Chiang no tienen s
 - **C · Fila de la cuadrilla:** los monigotes en fila con 3 herramientas cada uno. Más alto que A y repite el hero.
 
 ## Decisiones de construcción (mías, corregibles)
-- `oficios` sigue con 6 áreas (el hero las usa). Planificación y Documentación quedan con `tags: []`; la ficha muestra las áreas con herramientas. Sale el campo `cert`.
+- `oficios` sigue con 6 áreas (el hero las usa). Documentación queda con `tags: []`; la ficha muestra las áreas con herramientas. El campo `cert` se queda en Planificación.
 - Nueva lista `lenguajes` en los datos (igual en inglés).
 - Las filas usan los nombres de área de siempre, para calzar con los monigotes del hero (el boceto los acortaba).
 - La celda derecha de la cabecera dice «ficha técnica · Bryan Marin» en vez de una fecha, que quedaría vieja.
-- El certificado de Metodologías Ágiles pasa a una línea al final de «Cómo trabajo» (es de método), en ambos idiomas.
 - H2 «Stack» / «Stack»; bajada: «Con lo que construyo en el día a día. Qué usé en cada proyecto está en Experiencia.» con enlace a `#proyectos`. Inglés: «What I build with day to day. What I used on each project is in Experience.»
 - Salen `src/lib/uso.ts`, su test y los textos `areas.*` de i18n, que quedan sin uso. `areas.css` se reescribe para la ficha.
 - Se mantienen el id `#oficios`, el menú «stack» y el botón «ver stack» del hero.
