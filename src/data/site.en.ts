@@ -1,4 +1,4 @@
-import { oficios, proyectos, screens } from './site';
+import { oficios, procesoHref, proyectos, screens } from './site';
 import type { Credit, Oficio, Proyecto } from './site';
 
 const corallDR = { tipo: 'empresa', nombre: 'CorAll D&R' } as const;
@@ -97,7 +97,7 @@ const textos: Record<string, Pick<Proyecto, 'name' | 'rol' | 'origen' | 'cliente
       'Lighthouse 100 on mobile for performance, accessibility, best practices and SEO.',
       'Spanish and English with the same content.',
     ],
-    enlace: { texto: 'see the design and plan of every part on GitHub →', href: 'https://github.com/BMarin2003/portafolio-bmarin2003/tree/main/docs/superpowers' },
+    enlace: { texto: 'see the design and plan of every part on GitHub →', href: procesoHref },
   },
   'Reconocimiento facial': {
     name: 'Face recognition',
@@ -131,5 +131,3 @@ const titulosEn: Record<string, string> = {
 export const proyectosEn: Proyecto[] = proyectos.map((p) => ({ ...p, ...textos[p.name] }));
 export const oficiosEn: Oficio[] = oficios.map((o) => ({ ...o, ...oficiosTexto[o.sprite] }));
 export const screensEn: Credit[] = screens.map((s) => ({ ...s, title: titulosEn[s.title] ?? s.title }));
-
-

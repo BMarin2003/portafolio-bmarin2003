@@ -31,7 +31,9 @@ Todo sale de textos que Bryan ya aprobó en la sección 03 o de datos del repo. 
 |---|---|---|
 | rol | DISEÑO Y DESARROLLO | DESIGN AND DEVELOPMENT |
 | desde | 2026-11 (primer commit: 17-nov) | — |
-| resumen | Este portafolio, hecho junto a Claude: el diseño, el plan y los tests de cada parte están en su repositorio. | This portfolio, built alongside Claude: the design, plan and tests of every part are in its repository. |
+| resumen | Este portafolio: el diseño, el plan y los tests de cada parte están en su repositorio. | This portfolio: the design, plan and tests of every part are in its repository. |
+
+Al implementar, «hecho junto a Claude» salió del resumen: el test «no dan protagonismo a la IA» (rol, resumen, lo construido e hitos) lo prohíbe. Claude queda dicho en «qué hice».
 | qué hice | Diseñé y construí el sitio junto a Claude, con el mismo proceso en cada parte: entender qué se necesita, comparar bocetos y aprobar un diseño escrito, un plan por tareas chicas con sus tests escritos antes del código, y code review por tarea y del cambio completo. La IA escribe código rápido; preguntar, entender, decidir y revisar es mi trabajo. | I designed and built the site alongside Claude, with the same process for every part: understand what is needed, compare sketches and approve a written design, a plan of small tasks with tests written before the code, and code review per task and of the whole change. AI writes code fast; asking, understanding, deciding and reviewing is my job. |
 | lo que construí | 1. Un diseño escrito y aprobado antes de cada parte, con bocetos para comparar. 2. Tests escritos antes del código, que corren en cada deploy con GitHub Actions. 3. Un mundo pixel art dibujado con código, animado solo con CSS y quieto con movimiento reducido. 4. Lighthouse 100 en móvil en rendimiento, accesibilidad, buenas prácticas y SEO. 5. Español e inglés con el mismo contenido. | (traducción directa) |
 | stack | Astro · TypeScript · Cloudflare Pages · GitHub Actions · Vitest · Lighthouse | — |

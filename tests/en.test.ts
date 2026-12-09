@@ -56,6 +56,7 @@ describe('datos en inglés', () => {
       expect(en.name === p.name, p.name).toBe(p.origen.tipo === 'empresa');
       expect(en).toMatchObject({ sprite: p.sprite, people: p.people, stack: p.stack, desde: p.desde });
       expect(en.marca).toBe(p.marca);
+      expect(en.enlace?.href, p.name).toBe(p.enlace?.href);
       expect(en.hasta).toBe(p.hasta);
       expect(en.did).not.toBe(p.did);
       expect(en.rol).not.toBe(p.rol);

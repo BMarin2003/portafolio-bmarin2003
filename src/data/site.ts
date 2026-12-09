@@ -44,12 +44,14 @@ export type Proyecto = {
 export type Oficio = { sprite: string; area: string; tags: string[]; cert?: string };
 export type Credit = { title: string; cover?: ImageMetadata; source: string; sourceUrl: string };
 
-
 const p = (name: string, url?: string): Person => (url ? { name, url } : { name });
 const gerentes = [p('Diego Cieza'), p('Alonso Gil')];
 
 const corallDR: Origen = { tipo: 'empresa', nombre: 'CorAll D&R' };
 const base = ['React', 'Ant Design', 'Bun', 'Elysia', 'PostgreSQL'];
+
+/** Diseños y planes de este sitio: el enlace de «Este sitio» en los dos idiomas. */
+export const procesoHref = 'https://github.com/BMarin2003/portafolio-bmarin2003/tree/main/docs/superpowers';
 
 /** Primero los dos destacados; después, el resto en el orden de la sección. */
 export const proyectos: Proyecto[] = [
@@ -126,7 +128,7 @@ export const proyectos: Proyecto[] = [
       'Lighthouse 100 en móvil en rendimiento, accesibilidad, buenas prácticas y SEO.',
       'Español e inglés con el mismo contenido.',
     ],
-    enlace: { texto: 'ver el diseño y el plan de cada parte en GitHub →', href: 'https://github.com/BMarin2003/portafolio-bmarin2003/tree/main/docs/superpowers' },
+    enlace: { texto: 'ver el diseño y el plan de cada parte en GitHub →', href: procesoHref },
     people: { companeros: [], supervisores: [], gerentes: [] },
     stack: ['Astro', 'TypeScript', 'Cloudflare Pages', 'GitHub Actions', 'Vitest', 'Lighthouse'],
   },
@@ -240,7 +242,6 @@ export const oficios: Oficio[] = [
 
 /** Cabecera de la ficha de Stack. */
 export const lenguajes: string[] = ['TypeScript', 'SQL', 'Python'];
-
 
 const steam = (title: string, id: number, cover: ImageMetadata): Credit => ({
   title,
