@@ -4,7 +4,6 @@ import Sprite from '../components/Sprite.astro';
 import Hero from '../components/pro/Hero.astro';
 import Proyectos from '../components/pro/Proyectos.astro';
 import Oficios from '../components/pro/Oficios.astro';
-import ComoTrabajo from '../components/pro/ComoTrabajo.astro';
 import PuertaCasa from '../components/pro/PuertaCasa.astro';
 import Pie from '../components/Pie.astro';
 import { links } from '../data/site';
@@ -22,7 +21,6 @@ const otra = otraRuta(Astro.url.pathname);
       <nav class="mono" aria-label={x.navAria}>
         <a href="#proyectos">{x.nav.proyectos}</a>
         <a href="#oficios">{x.nav.oficios}</a>
-        <a href="#ia">{x.nav.ia}</a>
         <a href={links.github}>github</a>
         <a href={links.linkedin}>linkedin</a>
         <a href={otra.path} hreflang={otra.lang} lang={otra.lang}>{t[lang].otroIdioma}</a>
@@ -34,7 +32,6 @@ const otra = otraRuta(Astro.url.pathname);
       <Hero lang={lang} />
       <Proyectos lang={lang} />
       <Oficios lang={lang} />
-      <ComoTrabajo lang={lang} />
       <PuertaCasa lang={lang} />
     </main>
 

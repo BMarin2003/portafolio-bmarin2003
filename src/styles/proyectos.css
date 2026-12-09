@@ -91,6 +91,7 @@
 .abierto { display: grid; gap: 14px; padding: 4px 8px 24px; }
 .abierto .construi { margin: 0; }
 .abierto .escena { max-width: 560px; }
+.abierto .enlace { justify-self: start; font-size: 13px; }
 .did { margin: 0 0 10px; font-size: 15px; line-height: 1.6; color: var(--text-2); max-width: 760px; }
 .gente { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
 

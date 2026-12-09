@@ -3,7 +3,7 @@ import { Window } from 'happy-dom';
 import { beforeAll, describe, expect, it } from 'vitest';
 import Index from '../src/pages/index.astro';
 import Casa from '../src/pages/casa.astro';
-import { comoTrabajo, oficios, proyectos } from '../src/data/site';
+import { oficios, proyectos } from '../src/data/site';
 import { peopleGroups } from '../src/lib/text';
 import { periodo } from '../src/lib/periodo';
 
@@ -39,7 +39,7 @@ describe('/ · proyectos', () => {
     const h2 = sec().querySelector('h2');
     expect(text(h2)).toBe('Experiencia');
     expect(sec().getAttribute('aria-labelledby')).toBe(h2?.id);
-    expect(text(index.querySelector('#proyectos > p.seccion-lede'))).toBe('Siete proyectos: cinco en CorAll D&R y dos de cursos de la UPAO. Primero, los dos en los que más diseñé, decidí la arquitectura y definí los flujos.');
+    expect(text(index.querySelector('#proyectos > p.seccion-lede'))).toBe('Ocho proyectos: cinco en CorAll D&R, dos de cursos de la UPAO y este sitio. Primero, los dos en los que más diseñé, decidí la arquitectura y definí los flujos.');
   });
   it('dos destacados, MaqinPro y Corall-ERP, en ese orden', () => {
     expect(destacados().map((a) => text(a.querySelector('h3')))).toEqual(['MaqinPro', 'Corall-ERP']);
@@ -95,9 +95,22 @@ describe('/ · proyectos', () => {
   it('Otros proyectos: un h3 y una fila por proyecto, en orden', () => {
     const h3 = sec().querySelector('h3.otros');
     expect(text(h3)).toBe('Otros proyectos');
-    expect(text(h3?.nextElementSibling)).toBe('Encargos más acotados en CorAll D&R y proyectos de cursos de la UPAO.');
-    expect(filas().map((f) => text(f.querySelector(':scope > summary .fila-nombre')))).toEqual(['Comphill', 'Totem Multimedia', 'CCAE', 'Control de asistencia IoT', 'Reconocimiento facial']);
+    expect(text(h3?.nextElementSibling)).toBe('Encargos más acotados en CorAll D&R, proyectos de cursos de la UPAO y este sitio.');
+    expect(filas().map((f) => text(f.querySelector(':scope > summary .fila-nombre')))).toEqual(['Este sitio', 'Comphill', 'Totem Multimedia', 'CCAE', 'Control de asistencia IoT', 'Reconocimiento facial']);
     expect(otros.map((p) => p.name)).toEqual(filas().map((f) => text(f.querySelector('.fila-nombre'))));
+  });
+  it('Este sitio: proyecto personal, sin equipo ni reto, con enlace al proceso', () => {
+    const f = filas()[0];
+    const origen = f.querySelector('summary .origen');
+    expect(text(origen)).toBe('Proyecto personal');
+    expect(origen?.classList.contains('upao')).toBe(false);
+    expect([...f.querySelectorAll('ul.construi li')].map(text)).toHaveLength(5);
+    expect(f.querySelectorAll('summary .edificio .piso').length).toBe(5);
+    expect(f.querySelector('.gente')).toBeNull();
+    expect(f.querySelector('[data-challenge]')).toBeNull();
+    const a = f.querySelector('.abierto a.enlace');
+    expect(text(a)).toBe('ver el diseño y el plan de cada parte en GitHub →');
+    expect(a?.getAttribute('href')).toBe('https://github.com/BMarin2003/portafolio-bmarin2003/tree/main/docs/superpowers');
   });
   it('cada fila: origen y nombre en el summary; lo demás adentro', () => {
     otros.forEach((p, i) => {
@@ -217,11 +230,11 @@ describe('/ · stack', () => {
   });
 });
 
-describe('/ · cómo trabajo', () => {
-  it('tiene el título y el texto de comoTrabajo', () => {
-    const ia = index.querySelector('#ia');
-    expect(text(ia?.querySelector('h2'))).toBe('Proceso de trabajo con IA');
-    expect(text(ia)).toContain(comoTrabajo.replace(/\s+/g, ' ').trim());
+describe('/ · sin sección de proceso', () => {
+  it('no queda la sección ni su enlace', () => {
+    expect(index.querySelector('#ia')).toBeNull();
+    expect(index.querySelector('a[href="#ia"]')).toBeNull();
+    expect(text(index.querySelector('header'))).not.toContain('cómo trabajo');
   });
 });
 
@@ -240,7 +253,7 @@ describe('/ · página', () => {
     expect(urls.some((u) => u.includes('url(/sprites/bryan.png)'))).toBe(true);
   });
   it('no nombra herramientas', () => {
-    // los enlaces del ciclo apuntan a docs/superpowers del repo: se mira lo que se lee, no el href
+    // el enlace de Este sitio apunta a docs/superpowers del repo: se mira lo que se lee, no el href
     expect(indexHtml.replace(/href="[^"]*"/g, '')).not.toMatch(/hallmark|ponytail|superpowers|safety-net/i);
   });
   it('enlaza a /casa desde el encabezado y desde la puerta', () => {
@@ -250,7 +263,7 @@ describe('/ · página', () => {
   });
   it('enlaza a las secciones, a GitHub y a LinkedIn', () => {
     const hrefs = [...index.querySelectorAll('header a')].map((a) => a.getAttribute('href'));
-    for (const h of ['#proyectos', '#oficios', '#ia', 'https://github.com/BMarin2003', 'https://www.linkedin.com/in/bmarin2003']) {
+    for (const h of ['#proyectos', '#oficios', 'https://github.com/BMarin2003', 'https://www.linkedin.com/in/bmarin2003']) {
       expect(hrefs).toContain(h);
     }
   });
@@ -339,33 +352,5 @@ describe('/casa', () => {
   });
   it('tiene el mismo pie que /', () => {
     expect(text(casa.querySelector('footer'))).toBe(text(index.querySelector('footer')));
-  });
-});
-
-describe('/ · ciclo de cómo trabajo', () => {
-  const pasos: [string, string, string, string][] = [
-    ['Entender', 'Antes de escribir código: qué se necesita, para quién y con qué datos reales.', 'Portada del sitio: la referencia fue runkiri.com', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/specs/2026-11-23-hero-obra-viva-design.md'],
-    ['Decidir', 'Bocetos para comparar y un diseño escrito que apruebo antes de construir.', 'Portada del sitio: 2 bocetos, elegí la mezcla y aprobé el diseño', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/specs/2026-11-23-hero-obra-viva-design.md'],
-    ['Construir junto a Claude', 'Un plan por tareas chicas, cada una con sus tests escritos antes del código.', 'Portada del sitio: plan de 4 tareas', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/plans/2026-11-23-hero-obra-viva.md'],
-    ['Revisar', 'Code review por tarea y del cambio completo; mido y verifico en vivo.', 'Este sitio: los tests corren en cada deploy', 'https://github.com/BMarin2003/portafolio-bmarin2003/actions'],
-  ];
-  it('tiene 4 pasos con su frase y su prueba enlazada', () => {
-    const arts = [...index.querySelectorAll('#ia article')];
-    expect(arts.map((a) => text(a.querySelector('h3')))).toEqual(pasos.map((p) => p[0]));
-    pasos.forEach(([, frase, prueba, href], i) => {
-      expect(text(arts[i])).toContain(frase);
-      const a = arts[i].querySelector('a');
-      expect(text(a)).toBe(prueba);
-      expect(a?.getAttribute('href')).toBe(href);
-    });
-  });
-  it('cierra enlazando a la carpeta de diseños y planes', () => {
-    const a = index.querySelector('#ia .ciclo-cierre a');
-    expect(text(a?.parentElement)).toBe('El diseño y el plan de cada parte de este sitio están en su repositorio: ver el proceso en GitHub →');
-    expect(a?.getAttribute('href')).toBe('https://github.com/BMarin2003/portafolio-bmarin2003/tree/main/docs/superpowers');
-  });
-  it('la cinta y el bloque son decorativos', () => {
-    expect(index.querySelector('#ia .cinta')?.getAttribute('aria-hidden')).toBe('true');
-    expect(index.querySelector('#ia .bloque')?.getAttribute('aria-hidden')).toBe('true');
   });
 });

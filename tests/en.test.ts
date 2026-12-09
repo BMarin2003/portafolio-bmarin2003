@@ -47,14 +47,16 @@ describe('rutas', () => {
 
 describe('datos en inglés', () => {
   it('cambian solo los textos: mismas personas, sprites, etiquetas y enlaces', () => {
-    expect(proyectosEn.slice(0, 5).map((p) => p.name)).toEqual(proyectos.slice(0, 5).map((p) => p.name));
-    expect(proyectosEn.slice(5).map((p) => p.name)).toEqual(['IoT attendance control', 'Face recognition']);
+    expect(proyectosEn.slice(0, 2).map((p) => p.name)).toEqual(proyectos.slice(0, 2).map((p) => p.name));
+    expect(proyectosEn[2].name).toBe('This site');
+    expect(proyectosEn.slice(3, 6).map((p) => p.name)).toEqual(proyectos.slice(3, 6).map((p) => p.name));
+    expect(proyectosEn.slice(6).map((p) => p.name)).toEqual(['IoT attendance control', 'Face recognition']);
     proyectos.forEach((p, i) => {
       const en = proyectosEn[i];
-      const upao = p.origen.tipo === 'curso';
-      expect(en.name === p.name, p.name).toBe(!upao);
+      expect(en.name === p.name, p.name).toBe(p.origen.tipo === 'empresa');
       expect(en).toMatchObject({ sprite: p.sprite, people: p.people, stack: p.stack, desde: p.desde });
       expect(en.marca).toBe(p.marca);
+      expect(en.enlace?.href, p.name).toBe(p.enlace?.href);
       expect(en.hasta).toBe(p.hasta);
       expect(en.did).not.toBe(p.did);
       expect(en.rol).not.toBe(p.rol);
@@ -62,8 +64,8 @@ describe('datos en inglés', () => {
       expect(Boolean(en.challenge)).toBe(Boolean(p.challenge));
     });
     expect(proyectosEn[0].hitos?.map((h) => h.cifra)).toEqual(['636', '42', '2,349', '51']);
-    expect(proyectosEn[5].origen.nombre).toBe('UPAO · Internet of Things');
-    expect(proyectosEn[6].origen.nombre).toBe('UPAO · Computer Perception');
+    expect(proyectosEn[6].origen.nombre).toBe('UPAO · Internet of Things');
+    expect(proyectosEn[7].origen.nombre).toBe('UPAO · Computer Perception');
     oficios.forEach((o, i) => {
       expect(oficiosEn[i].sprite).toBe(o.sprite);
       expect(oficiosEn[i].area).not.toBe(o.area);
@@ -94,7 +96,7 @@ describe('/en/', () => {
   it('muestra Experience en inglés: destacados, cartel y otros proyectos', () => {
     expect(text(en.querySelector('h1'))).toBe('I build web systems end to end.');
     expect(text(en.querySelector('#proyectos h2'))).toBe('Experience');
-    expect(text(en.querySelector('#proyectos > p.seccion-lede'))).toBe('Seven projects: five at CorAll D&R and two from UPAO courses. First, the two where I did the most design work and made the architecture and workflow decisions.');
+    expect(text(en.querySelector('#proyectos > p.seccion-lede'))).toBe('Eight projects: five at CorAll D&R, two from UPAO courses and this site. First, the two where I did the most design work and made the architecture and workflow decisions.');
     expect(text(en.querySelector('header a[href="#proyectos"]'))).toBe('experience');
     const dest = proyectosEn.filter((p) => p.destacado);
     const otros = proyectosEn.filter((p) => !p.destacado);
@@ -120,7 +122,7 @@ describe('/en/', () => {
     expect(text(articles[0].querySelector('dl.cartel dd:nth-of-type(4)'))).toBe('Sole developer');
     expect([...articles[0].querySelectorAll('.hitos li')].map(text)).toEqual(['636 merged PRs', '42 production releases', '2,349 automated tests', '51 TDR requirements covered']);
     expect(text(en.querySelector('#proyectos h3.otros'))).toBe('Other projects');
-    expect(text(en.querySelector('#proyectos h3.otros + p'))).toBe('Smaller assignments at CorAll D&R and UPAO course projects.');
+    expect(text(en.querySelector('#proyectos h3.otros + p'))).toBe('Smaller assignments at CorAll D&R, UPAO course projects and this site.');
     const filas = [...en.querySelectorAll('#proyectos details.fila')];
     expect(filas.map((f) => text(f.querySelector('summary .fila-nombre')))).toEqual(otros.map((p) => p.name));
     otros.forEach((p, i) => {
@@ -234,30 +236,19 @@ describe('datos del recorrido en inglés', () => {
   });
 });
 
-describe('/en/ · cycle of how I work', () => {
-  const pasos: [string, string, string, string][] = [
-    ['Understand', 'Before writing code: what is needed, for whom and with what real data.', 'Site header: the reference was runkiri.com', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/specs/2026-11-23-hero-obra-viva-design.md'],
-    ['Decide', 'Sketches to compare and a written design I approve before building.', 'Site header: 2 sketches, I picked the mix and approved the design', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/specs/2026-11-23-hero-obra-viva-design.md'],
-    ['Build alongside Claude', 'A plan of small tasks, each with its tests written before the code.', 'Site header: a 4-task plan', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/plans/2026-11-23-hero-obra-viva.md'],
-    ['Review', 'Code review per task and of the whole change; I measure and verify live.', 'This site: tests run on every deploy', 'https://github.com/BMarin2003/portafolio-bmarin2003/actions'],
-  ];
-  it('tiene 4 pasos con su frase y su prueba enlazada', () => {
-    const arts = [...en.querySelectorAll('#ia article')];
-    expect(arts.map((a) => text(a.querySelector('h3')))).toEqual(pasos.map((p) => p[0]));
-    pasos.forEach(([, frase, prueba, href], i) => {
-      expect(text(arts[i])).toContain(frase);
-      const a = arts[i].querySelector('a');
-      expect(text(a)).toBe(prueba);
-      expect(a?.getAttribute('href')).toBe(href);
-    });
+describe('/en/ · this site', () => {
+  it('This site row is in English', () => {
+    const f = en.querySelector('#proyectos details.fila');
+    expect(text(f?.querySelector('summary .origen'))).toBe('Personal project');
+    expect(text(f?.querySelector('summary .fila-nombre'))).toBe('This site');
+    expect(text(f?.querySelector('.abierto a.enlace'))).toBe('see the design and plan of every part on GitHub →');
+    expect(enHtml).not.toMatch(/Este sitio|Proyecto personal/);
   });
-  it('cierra enlazando a la carpeta de diseños y planes', () => {
-    const a = en.querySelector('#ia .ciclo-cierre a');
-    expect(text(a?.parentElement)).toBe('The design and plan of every part of this site are in its repository: see the process on GitHub →');
-    expect(a?.getAttribute('href')).toBe('https://github.com/BMarin2003/portafolio-bmarin2003/tree/main/docs/superpowers');
-  });
-  it('la cinta y el bloque son decorativos', () => {
-    expect(en.querySelector('#ia .cinta')?.getAttribute('aria-hidden')).toBe('true');
-    expect(en.querySelector('#ia .bloque')?.getAttribute('aria-hidden')).toBe('true');
+});
+
+describe('/en/ · no process section', () => {
+  it('no section and no menu link', () => {
+    expect(en.querySelector('#ia')).toBeNull();
+    expect(text(en.querySelector('header'))).not.toContain('how I work');
   });
 });

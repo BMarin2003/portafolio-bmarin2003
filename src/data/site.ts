@@ -27,7 +27,7 @@ import logoComphill from '../assets/marcas/comphill.png';
 export type Person = { name: string; url?: string };
 export type People = { companeros: Person[]; supervisores: Person[]; gerentes: Person[] };
 /** De dónde viene el proyecto: una empresa o un curso. */
-export type Origen = { tipo: 'empresa' | 'curso'; nombre: string };
+export type Origen = { tipo: 'empresa' | 'curso' | 'propio'; nombre: string };
 /** Colores y logo de la app. `textoAcento` es el tono del texto de acento sobre `fondo`. */
 export type Marca = { fondo: string; acento: string; textoAcento: string; logo: ImageMetadata };
 export type Hito = { cifra: string; texto: string };
@@ -37,17 +37,21 @@ export type Proyecto = {
   /** Un ítem por módulo o decisión de arquitectura: el edificio tiene un piso por ítem. */
   construi: string[]; hitos?: Hito[]; marca?: Marca;
   people: People; desde: string; hasta?: string; stack: string[];
+  /** Enlace al final de la fila abierta. */
+  enlace?: { texto: string; href: string };
 };
 /** Un área de trabajo de Bryan: el monigote no lleva nombre propio, solo su área. `cert`: formación verificable del área. */
 export type Oficio = { sprite: string; area: string; tags: string[]; cert?: string };
 export type Credit = { title: string; cover?: ImageMetadata; source: string; sourceUrl: string };
-
 
 const p = (name: string, url?: string): Person => (url ? { name, url } : { name });
 const gerentes = [p('Diego Cieza'), p('Alonso Gil')];
 
 const corallDR: Origen = { tipo: 'empresa', nombre: 'CorAll D&R' };
 const base = ['React', 'Ant Design', 'Bun', 'Elysia', 'PostgreSQL'];
+
+/** Diseños y planes de este sitio: el enlace de «Este sitio» en los dos idiomas. */
+export const procesoHref = 'https://github.com/BMarin2003/portafolio-bmarin2003/tree/main/docs/superpowers';
 
 /** Primero los dos destacados; después, el resto en el orden de la sección. */
 export const proyectos: Proyecto[] = [
@@ -108,6 +112,25 @@ export const proyectos: Proyecto[] = [
       gerentes,
     },
     stack: [...base, 'Drizzle'],
+  },
+  {
+    name: 'Este sitio',
+    sprite: 'maestro',
+    rol: 'DISEÑO Y DESARROLLO',
+    origen: { tipo: 'propio', nombre: 'Proyecto personal' },
+    desde: '2026-11',
+    resumen: 'Este portafolio: el diseño, el plan y los tests de cada parte están en su repositorio.',
+    did: 'Diseñé y construí el sitio junto a Claude, con el mismo proceso en cada parte: entender qué se necesita, comparar bocetos y aprobar un diseño escrito, un plan por tareas chicas con sus tests escritos antes del código, y code review por tarea y del cambio completo. La IA escribe código rápido; preguntar, entender, decidir y revisar es mi trabajo.',
+    construi: [
+      'Un diseño escrito y aprobado antes de cada parte, con bocetos para comparar.',
+      'Tests escritos antes del código, que corren en cada deploy con GitHub Actions.',
+      'Un mundo pixel art dibujado con código, animado solo con CSS y quieto con movimiento reducido.',
+      'Lighthouse 100 en móvil en rendimiento, accesibilidad, buenas prácticas y SEO.',
+      'Español e inglés con el mismo contenido.',
+    ],
+    enlace: { texto: 'ver el diseño y el plan de cada parte en GitHub →', href: procesoHref },
+    people: { companeros: [], supervisores: [], gerentes: [] },
+    stack: ['Astro', 'TypeScript', 'Cloudflare Pages', 'GitHub Actions', 'Vitest', 'Lighthouse'],
   },
   {
     name: 'Comphill',
@@ -219,8 +242,6 @@ export const oficios: Oficio[] = [
 
 /** Cabecera de la ficha de Stack. */
 export const lenguajes: string[] = ['TypeScript', 'SQL', 'Python'];
-
-export const comoTrabajo = 'Uso Claude a diario como herramienta de trabajo. La IA escribe código rápido; lo que no hace por mí es entender qué necesita el taller de Maqinpro o cómo funcionan las detracciones de una PYME. Esa parte (preguntar, entender, decidir y revisar) es mi trabajo.';
 
 const steam = (title: string, id: number, cover: ImageMetadata): Credit => ({
   title,
