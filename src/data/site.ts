@@ -220,7 +220,6 @@ export const oficios: Oficio[] = [
 /** Cabecera de la ficha de Stack. */
 export const lenguajes: string[] = ['TypeScript', 'SQL', 'Python'];
 
-export const comoTrabajo = 'Uso Claude a diario como herramienta de trabajo. La IA escribe código rápido; lo que no hace por mí es entender qué necesita el taller de Maqinpro o cómo funcionan las detracciones de una PYME. Esa parte (preguntar, entender, decidir y revisar) es mi trabajo.';
 
 const steam = (title: string, id: number, cover: ImageMetadata): Credit => ({
   title,

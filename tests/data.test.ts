@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bands, comoTrabajo, games, manuales, oficios, proyectos, screens } from '../src/data/site';
+import { bands, games, manuales, oficios, proyectos, screens } from '../src/data/site';
 import type { Proyecto } from '../src/data/site';
 import { proyectosEn } from '../src/data/site.en';
 import { spriteMeta } from '../src/lib/sprite-meta';
@@ -16,10 +16,6 @@ describe('oficios', () => {
   it('ningún área nombra herramientas', () => {
     const texto = [...oficios.map((o) => o.area), ...proyectos.map((p) => p.rol)].join(' ');
     expect(texto).not.toMatch(/hallmark|ponytail|superpowers|safety|obsidian/i);
-  });
-  it('comoTrabajo es un texto no vacío', () => {
-    expect(typeof comoTrabajo).toBe('string');
-    expect(comoTrabajo.trim()).not.toBe('');
   });
 });
 

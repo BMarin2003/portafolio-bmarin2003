@@ -3,7 +3,7 @@ import { Window } from 'happy-dom';
 import { beforeAll, describe, expect, it } from 'vitest';
 import Index from '../src/pages/index.astro';
 import Casa from '../src/pages/casa.astro';
-import { comoTrabajo, oficios, proyectos } from '../src/data/site';
+import { oficios, proyectos } from '../src/data/site';
 import { peopleGroups } from '../src/lib/text';
 import { periodo } from '../src/lib/periodo';
 
@@ -217,11 +217,11 @@ describe('/ · stack', () => {
   });
 });
 
-describe('/ · cómo trabajo', () => {
-  it('tiene el título y el texto de comoTrabajo', () => {
-    const ia = index.querySelector('#ia');
-    expect(text(ia?.querySelector('h2'))).toBe('Proceso de trabajo con IA');
-    expect(text(ia)).toContain(comoTrabajo.replace(/\s+/g, ' ').trim());
+describe('/ · sin sección de proceso', () => {
+  it('no queda la sección ni su enlace', () => {
+    expect(index.querySelector('#ia')).toBeNull();
+    expect(index.querySelector('a[href="#ia"]')).toBeNull();
+    expect(text(index.querySelector('header'))).not.toContain('cómo trabajo');
   });
 });
 
@@ -250,7 +250,7 @@ describe('/ · página', () => {
   });
   it('enlaza a las secciones, a GitHub y a LinkedIn', () => {
     const hrefs = [...index.querySelectorAll('header a')].map((a) => a.getAttribute('href'));
-    for (const h of ['#proyectos', '#oficios', '#ia', 'https://github.com/BMarin2003', 'https://www.linkedin.com/in/bmarin2003']) {
+    for (const h of ['#proyectos', '#oficios', 'https://github.com/BMarin2003', 'https://www.linkedin.com/in/bmarin2003']) {
       expect(hrefs).toContain(h);
     }
   });
@@ -339,33 +339,5 @@ describe('/casa', () => {
   });
   it('tiene el mismo pie que /', () => {
     expect(text(casa.querySelector('footer'))).toBe(text(index.querySelector('footer')));
-  });
-});
-
-describe('/ · ciclo de cómo trabajo', () => {
-  const pasos: [string, string, string, string][] = [
-    ['Entender', 'Antes de escribir código: qué se necesita, para quién y con qué datos reales.', 'Portada del sitio: la referencia fue runkiri.com', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/specs/2026-11-23-hero-obra-viva-design.md'],
-    ['Decidir', 'Bocetos para comparar y un diseño escrito que apruebo antes de construir.', 'Portada del sitio: 2 bocetos, elegí la mezcla y aprobé el diseño', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/specs/2026-11-23-hero-obra-viva-design.md'],
-    ['Construir junto a Claude', 'Un plan por tareas chicas, cada una con sus tests escritos antes del código.', 'Portada del sitio: plan de 4 tareas', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/plans/2026-11-23-hero-obra-viva.md'],
-    ['Revisar', 'Code review por tarea y del cambio completo; mido y verifico en vivo.', 'Este sitio: los tests corren en cada deploy', 'https://github.com/BMarin2003/portafolio-bmarin2003/actions'],
-  ];
-  it('tiene 4 pasos con su frase y su prueba enlazada', () => {
-    const arts = [...index.querySelectorAll('#ia article')];
-    expect(arts.map((a) => text(a.querySelector('h3')))).toEqual(pasos.map((p) => p[0]));
-    pasos.forEach(([, frase, prueba, href], i) => {
-      expect(text(arts[i])).toContain(frase);
-      const a = arts[i].querySelector('a');
-      expect(text(a)).toBe(prueba);
-      expect(a?.getAttribute('href')).toBe(href);
-    });
-  });
-  it('cierra enlazando a la carpeta de diseños y planes', () => {
-    const a = index.querySelector('#ia .ciclo-cierre a');
-    expect(text(a?.parentElement)).toBe('El diseño y el plan de cada parte de este sitio están en su repositorio: ver el proceso en GitHub →');
-    expect(a?.getAttribute('href')).toBe('https://github.com/BMarin2003/portafolio-bmarin2003/tree/main/docs/superpowers');
-  });
-  it('la cinta y el bloque son decorativos', () => {
-    expect(index.querySelector('#ia .cinta')?.getAttribute('aria-hidden')).toBe('true');
-    expect(index.querySelector('#ia .bloque')?.getAttribute('aria-hidden')).toBe('true');
   });
 });

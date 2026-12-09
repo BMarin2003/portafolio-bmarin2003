@@ -117,6 +117,4 @@ export const proyectosEn: Proyecto[] = proyectos.map((p) => ({ ...p, ...textos[p
 export const oficiosEn: Oficio[] = oficios.map((o) => ({ ...o, ...oficiosTexto[o.sprite] }));
 export const screensEn: Credit[] = screens.map((s) => ({ ...s, title: titulosEn[s.title] ?? s.title }));
 
-export const comoTrabajoEn =
-  'I use Claude daily as a work tool. AI writes code fast; what it does not do for me is understand what the Maqinpro workshop needs or how detracciones (a Peruvian tax withholding system) work for a small business. That part (asking, understanding, deciding and reviewing) is my job.';
 

@@ -234,30 +234,9 @@ describe('datos del recorrido en inglés', () => {
   });
 });
 
-describe('/en/ · cycle of how I work', () => {
-  const pasos: [string, string, string, string][] = [
-    ['Understand', 'Before writing code: what is needed, for whom and with what real data.', 'Site header: the reference was runkiri.com', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/specs/2026-11-23-hero-obra-viva-design.md'],
-    ['Decide', 'Sketches to compare and a written design I approve before building.', 'Site header: 2 sketches, I picked the mix and approved the design', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/specs/2026-11-23-hero-obra-viva-design.md'],
-    ['Build alongside Claude', 'A plan of small tasks, each with its tests written before the code.', 'Site header: a 4-task plan', 'https://github.com/BMarin2003/portafolio-bmarin2003/blob/main/docs/superpowers/plans/2026-11-23-hero-obra-viva.md'],
-    ['Review', 'Code review per task and of the whole change; I measure and verify live.', 'This site: tests run on every deploy', 'https://github.com/BMarin2003/portafolio-bmarin2003/actions'],
-  ];
-  it('tiene 4 pasos con su frase y su prueba enlazada', () => {
-    const arts = [...en.querySelectorAll('#ia article')];
-    expect(arts.map((a) => text(a.querySelector('h3')))).toEqual(pasos.map((p) => p[0]));
-    pasos.forEach(([, frase, prueba, href], i) => {
-      expect(text(arts[i])).toContain(frase);
-      const a = arts[i].querySelector('a');
-      expect(text(a)).toBe(prueba);
-      expect(a?.getAttribute('href')).toBe(href);
-    });
-  });
-  it('cierra enlazando a la carpeta de diseños y planes', () => {
-    const a = en.querySelector('#ia .ciclo-cierre a');
-    expect(text(a?.parentElement)).toBe('The design and plan of every part of this site are in its repository: see the process on GitHub →');
-    expect(a?.getAttribute('href')).toBe('https://github.com/BMarin2003/portafolio-bmarin2003/tree/main/docs/superpowers');
-  });
-  it('la cinta y el bloque son decorativos', () => {
-    expect(en.querySelector('#ia .cinta')?.getAttribute('aria-hidden')).toBe('true');
-    expect(en.querySelector('#ia .bloque')?.getAttribute('aria-hidden')).toBe('true');
+describe('/en/ · no process section', () => {
+  it('no section and no menu link', () => {
+    expect(en.querySelector('#ia')).toBeNull();
+    expect(text(en.querySelector('header'))).not.toContain('how I work');
   });
 });
