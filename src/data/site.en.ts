@@ -4,7 +4,7 @@ import type { Credit, Oficio, Proyecto } from './site';
 const corallDR = { tipo: 'empresa', nombre: 'CorAll D&R' } as const;
 
 /** El inglés reemplaza solo los textos; personas, marcas, períodos, stack y enlaces salen de site.ts, así no se desfasan. */
-const textos: Record<string, Pick<Proyecto, 'name' | 'rol' | 'origen' | 'cliente' | 'resumen' | 'did' | 'challenge' | 'construi' | 'hitos'>> = {
+const textos: Record<string, Pick<Proyecto, 'name' | 'rol' | 'origen' | 'cliente' | 'resumen' | 'did' | 'challenge' | 'construi' | 'hitos' | 'enlace'>> = {
   MaqinPro: {
     rol: 'SOLE DEVELOPER',
     origen: corallDR,
@@ -83,6 +83,21 @@ const textos: Record<string, Pick<Proyecto, 'name' | 'rol' | 'origen' | 'cliente
       'RFID card assignment.',
       'Reports.',
     ],
+  },
+  'Este sitio': {
+    name: 'This site',
+    rol: 'DESIGN AND DEVELOPMENT',
+    origen: { tipo: 'propio', nombre: 'Personal project' },
+    resumen: 'This portfolio: the design, plan and tests of every part are in its repository.',
+    did: 'I designed and built the site alongside Claude, with the same process for every part: understand what is needed, compare sketches and approve a written design, a plan of small tasks with tests written before the code, and code review per task and of the whole change. AI writes code fast; asking, understanding, deciding and reviewing is my job.',
+    construi: [
+      'A written, approved design before every part, with sketches to compare.',
+      'Tests written before the code, running on every deploy with GitHub Actions.',
+      'A pixel art world drawn with code, animated with CSS only and still under reduced motion.',
+      'Lighthouse 100 on mobile for performance, accessibility, best practices and SEO.',
+      'Spanish and English with the same content.',
+    ],
+    enlace: { texto: 'see the design and plan of every part on GitHub →', href: 'https://github.com/BMarin2003/portafolio-bmarin2003/tree/main/docs/superpowers' },
   },
   'Reconocimiento facial': {
     name: 'Face recognition',

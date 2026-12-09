@@ -122,6 +122,7 @@ const cartel = (p: Proyecto): [string, string | Person[]][] => {
           <ul class="stack">
             {p.stack.map((s) => <li class="mono">{s}</li>)}
           </ul>
+          {p.enlace && <a class="mono enlace" href={p.enlace.href}>{p.enlace.texto}</a>}
           {p.challenge && <p class="reto" data-challenge><strong>{x.reto}</strong> {p.challenge}</p>}
           {Escena && <div class="escena" data-escena={p.name} aria-hidden="true"><Escena lang={lang} /></div>}
         </div>

@@ -21,7 +21,7 @@ describe('oficios', () => {
 
 describe('proyectos de Experiencia', () => {
   const textos = (x: unknown): string[] => (typeof x === 'string' ? [x] : Array.isArray(x) ? x.flatMap(textos) : x && typeof x === 'object' ? Object.values(x).flatMap(textos) : []);
-  const nombres = ['MaqinPro', 'Corall-ERP', 'Comphill', 'Totem Multimedia', 'CCAE', 'Control de asistencia IoT', 'Reconocimiento facial'];
+  const nombres = ['MaqinPro', 'Corall-ERP', 'Este sitio', 'Comphill', 'Totem Multimedia', 'CCAE', 'Control de asistencia IoT', 'Reconocimiento facial'];
   it('el orden', () => {
     expect(proyectos.map((p) => p.name)).toEqual(nombres);
   });
@@ -29,25 +29,27 @@ describe('proyectos de Experiencia', () => {
     expect(proyectos.filter((p) => p.destacado).map((p) => p.name)).toEqual(['MaqinPro', 'Corall-ERP']);
   });
   it('los roles, en orden', () => {
-    expect(proyectos.map((p) => p.rol)).toEqual(['DESARROLLADOR ÚNICO', 'DESARROLLADOR · LEVANTAMIENTO DE PROCESOS', 'CIERRE DE PROYECTO', 'DESARROLLADOR', 'DISEÑO DE UI', 'APP ADMINISTRATIVA', 'API Y MODELO']);
+    expect(proyectos.map((p) => p.rol)).toEqual(['DESARROLLADOR ÚNICO', 'DESARROLLADOR · LEVANTAMIENTO DE PROCESOS', 'DISEÑO Y DESARROLLO', 'CIERRE DE PROYECTO', 'DESARROLLADOR', 'DISEÑO DE UI', 'APP ADMINISTRATIVA', 'API Y MODELO']);
   });
   it('el origen', () => {
-    proyectos.slice(0, 5).forEach((p) => expect(p.origen).toEqual({ tipo: 'empresa', nombre: 'CorAll D&R' }));
-    expect(proyectos[5].origen).toEqual({ tipo: 'curso', nombre: 'UPAO · Internet de las cosas' });
-    expect(proyectos[6].origen).toEqual({ tipo: 'curso', nombre: 'UPAO · Percepción computacional' });
+    [...proyectos.slice(0, 2), ...proyectos.slice(3, 6)].forEach((p) => expect(p.origen).toEqual({ tipo: 'empresa', nombre: 'CorAll D&R' }));
+    expect(proyectos[2].origen).toEqual({ tipo: 'propio', nombre: 'Proyecto personal' });
+    expect(proyectos[6].origen).toEqual({ tipo: 'curso', nombre: 'UPAO · Internet de las cosas' });
+    expect(proyectos[7].origen).toEqual({ tipo: 'curso', nombre: 'UPAO · Percepción computacional' });
   });
   it('un ítem de «lo que construí» por módulo', () => {
-    expect(proyectos.map((p) => p.construi.length)).toEqual([6, 4, 5, 0, 1, 4, 3]);
-    expect(proyectos[4].construi).toEqual(['Diseño de un par de interfaces de su extranet.']);
+    expect(proyectos.map((p) => p.construi.length)).toEqual([6, 4, 5, 5, 0, 1, 4, 3]);
+    expect(proyectos[5].construi).toEqual(['Diseño de un par de interfaces de su extranet.']);
   });
   it('MaqinPro trae sus 4 hitos', () => {
     expect(proyectos[0].hitos?.map((h) => h.cifra)).toEqual(['636', '42', '2 349', '51']);
     expect(proyectos.slice(1).every((p) => !p.hitos)).toBe(true);
   });
-  it('solo los 3 primeros tienen marca, con su logo', () => {
-    expect(proyectos.map((p) => Boolean(p.marca))).toEqual([true, true, true, false, false, false, false]);
-    proyectos.slice(0, 3).forEach((p) => expect(p.marca?.logo.src, p.name).toBeTruthy());
-    expect(proyectos.slice(0, 3).map((p) => p.marca?.fondo)).toEqual(['#1a1a1a', '#b11820', '#251f5b']);
+  it('solo MaqinPro, Corall-ERP y Comphill tienen marca, con su logo', () => {
+    const conMarca = proyectos.filter((p) => p.marca);
+    expect(conMarca.map((p) => p.name)).toEqual(['MaqinPro', 'Corall-ERP', 'Comphill']);
+    conMarca.forEach((p) => expect(p.marca?.logo.src, p.name).toBeTruthy());
+    expect(conMarca.map((p) => p.marca?.fondo)).toEqual(['#1a1a1a', '#b11820', '#251f5b']);
   });
   it('ya no llevan commits', () => {
     for (const p of proyectos) expect(p, p.name).not.toHaveProperty('commits');
@@ -66,6 +68,7 @@ describe('proyectos de Experiencia', () => {
     expect(per.Comphill).toEqual(['2026-09', '2026-10']);
     expect(per['Totem Multimedia']).toEqual(['2026-02', '2026-04']);
     expect(per.CCAE).toEqual(['2026-03', '2026-03']);
+    expect(per['Este sitio']).toEqual(['2026-11', undefined]);
   });
   it('MaqinPro: el equipo de hoy y el did sin "a mi cargo"', () => {
     expect(proyectos[0].did).not.toMatch(/mitad del proyecto/);

@@ -39,7 +39,7 @@ describe('/ · proyectos', () => {
     const h2 = sec().querySelector('h2');
     expect(text(h2)).toBe('Experiencia');
     expect(sec().getAttribute('aria-labelledby')).toBe(h2?.id);
-    expect(text(index.querySelector('#proyectos > p.seccion-lede'))).toBe('Siete proyectos: cinco en CorAll D&R y dos de cursos de la UPAO. Primero, los dos en los que más diseñé, decidí la arquitectura y definí los flujos.');
+    expect(text(index.querySelector('#proyectos > p.seccion-lede'))).toBe('Ocho proyectos: cinco en CorAll D&R, dos de cursos de la UPAO y este sitio. Primero, los dos en los que más diseñé, decidí la arquitectura y definí los flujos.');
   });
   it('dos destacados, MaqinPro y Corall-ERP, en ese orden', () => {
     expect(destacados().map((a) => text(a.querySelector('h3')))).toEqual(['MaqinPro', 'Corall-ERP']);
@@ -95,9 +95,22 @@ describe('/ · proyectos', () => {
   it('Otros proyectos: un h3 y una fila por proyecto, en orden', () => {
     const h3 = sec().querySelector('h3.otros');
     expect(text(h3)).toBe('Otros proyectos');
-    expect(text(h3?.nextElementSibling)).toBe('Encargos más acotados en CorAll D&R y proyectos de cursos de la UPAO.');
-    expect(filas().map((f) => text(f.querySelector(':scope > summary .fila-nombre')))).toEqual(['Comphill', 'Totem Multimedia', 'CCAE', 'Control de asistencia IoT', 'Reconocimiento facial']);
+    expect(text(h3?.nextElementSibling)).toBe('Encargos más acotados en CorAll D&R, proyectos de cursos de la UPAO y este sitio.');
+    expect(filas().map((f) => text(f.querySelector(':scope > summary .fila-nombre')))).toEqual(['Este sitio', 'Comphill', 'Totem Multimedia', 'CCAE', 'Control de asistencia IoT', 'Reconocimiento facial']);
     expect(otros.map((p) => p.name)).toEqual(filas().map((f) => text(f.querySelector('.fila-nombre'))));
+  });
+  it('Este sitio: proyecto personal, sin equipo ni reto, con enlace al proceso', () => {
+    const f = filas()[0];
+    const origen = f.querySelector('summary .origen');
+    expect(text(origen)).toBe('Proyecto personal');
+    expect(origen?.classList.contains('upao')).toBe(false);
+    expect([...f.querySelectorAll('ul.construi li')].map(text)).toHaveLength(5);
+    expect(f.querySelectorAll('summary .edificio .piso').length).toBe(5);
+    expect(f.querySelector('.gente')).toBeNull();
+    expect(f.querySelector('[data-challenge]')).toBeNull();
+    const a = f.querySelector('.abierto a.enlace');
+    expect(text(a)).toBe('ver el diseño y el plan de cada parte en GitHub →');
+    expect(a?.getAttribute('href')).toBe('https://github.com/BMarin2003/portafolio-bmarin2003/tree/main/docs/superpowers');
   });
   it('cada fila: origen y nombre en el summary; lo demás adentro', () => {
     otros.forEach((p, i) => {
@@ -240,7 +253,7 @@ describe('/ · página', () => {
     expect(urls.some((u) => u.includes('url(/sprites/bryan.png)'))).toBe(true);
   });
   it('no nombra herramientas', () => {
-    // los enlaces del ciclo apuntan a docs/superpowers del repo: se mira lo que se lee, no el href
+    // el enlace de Este sitio apunta a docs/superpowers del repo: se mira lo que se lee, no el href
     expect(indexHtml.replace(/href="[^"]*"/g, '')).not.toMatch(/hallmark|ponytail|superpowers|safety-net/i);
   });
   it('enlaza a /casa desde el encabezado y desde la puerta', () => {

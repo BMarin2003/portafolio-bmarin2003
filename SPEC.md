@@ -28,16 +28,15 @@ Ambos deben conocerlo en lo profesional y en lo personal; ninguno de los dos lad
 - **Material real, siempre.** Nada inventado: ni cifras, ni descripciones, ni personas. Lo que Bryan no ha dado no se publica.
 - **Bryan decide qué proyectos aparecen.** No se lista ninguno sin su confirmación. Quedan fuera Agrotrack (inconcluso y dependía de hardware ajeno), los proyectos de Calradia (primero tienen que existir como paper) y KenshiCoop (no es suyo).
 - **Lo de CorAll se cuenta, no se expone.** Ni código, ni repos, ni capturas internas. De cada proyecto va qué hizo Bryan y con quién. Las personas se nombran solo como "Equipo: compañeros …; supervisores …; gerentes …", con enlace a su portafolio si tienen uno.
-- **Claude, dicho abiertamente.** Bryan trabaja junto a Claude y el sitio lo dice, junto a cómo aprende usándolo. Claude no es un integrante de la cuadrilla.
+- **Claude, dicho abiertamente.** Bryan trabaja junto a Claude y el sitio lo dice en el proyecto «Este sitio», con el proceso y el enlace al repo como prueba. No es una sección aparte ni protagonista: el rol, el resumen y lo construido de cada proyecto no lo nombran. Claude no es un integrante de la cuadrilla.
 - **El arte ajeno lleva crédito.** Las portadas de juegos y los pósters de series y películas son de terceros: cada uno lleva su crédito y enlaza a su página oficial.
 
 ## Capacidades
 
 - **`/` (profesional):**
   - Presentación con una escena de la cuadrilla trabajando.
-  - «Experiencia»: siete proyectos, cada uno con su origen como etiqueta (CorAll D&R o UPAO y su curso). Primero, grandes, los dos donde Bryan más diseñó y decidió: MaqinPro y Corall-ERP, con los colores de su app, lo que construyó (un piso de su edificio por módulo), el cartel de obra y una escena animada de su flujo principal. Debajo, «Otros proyectos» en lista compacta: Comphill, Totem Multimedia, CCAE y los dos de cursos de la UPAO; cada fila se abre con qué hizo Bryan y con quién. Donde Bryan lo da, "el reto": un obstáculo concreto y cómo se resolvió.
+  - «Experiencia»: ocho proyectos, cada uno con su origen como etiqueta (CorAll D&R, UPAO y su curso, o proyecto personal). Primero, grandes, los dos donde Bryan más diseñó y decidió: MaqinPro y Corall-ERP, con los colores de su app, lo que construyó (un piso de su edificio por módulo), el cartel de obra y una escena animada de su flujo principal. Debajo, «Otros proyectos» en lista compacta: este sitio (su diseño, plan y tests están en el repo), Comphill, Totem Multimedia, CCAE y los dos de cursos de la UPAO; cada fila se abre con qué hizo Bryan y con quién. Donde Bryan lo da, "el reto": un obstáculo concreto y cómo se resolvió.
   - Stack: una ficha técnica con los lenguajes y cinco áreas (planificación y método, backend y datos, frontend y diseño, infraestructura y despliegue, calidad y seguridad), cada una con su monigote y las herramientas de todos los días; el detalle por proyecto está en Experiencia. Documentación queda solo en el hero.
-  - "Con IA, sin dejar de aprender": cómo trabaja con Claude, dónde la IA no alcanza y cómo aprende usándola.
   - La puerta a la casa.
 - **`/casa` (personal):** la casa de Bryan como recorrido de tres habitaciones (cuarto: juegos; sala: series y el parlante con lo que suena en Spotify; mesa de rol), cada una con un bloque de contenido accesible en el DOM (portadas, nombres y enlaces a la fuente) y una escena dibujada decorativa (`aria-hidden`) sobre él. Sin PixiJS ni canvas; el reloj de Trujillo es solo texto.
   - Rol (mesa de rol): D&D primero, después Cyberpunk RED.
